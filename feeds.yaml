@@ -1,0 +1,12 @@
+sources:
+  - url: https://news.ycombinator.com
+    note: "只关注 AI、创业相关的帖子"
+
+  - url: https://paulgraham.com
+    note: "Paul Graham 的最新文章"
+
+interests:
+  - "AI / LLM / Agent"
+  - "创业与产品设计"
+  - "科技行业动态"
+  - "经济入门（用简单语言解释）"
