@@ -175,5 +175,5 @@ Example config:
 
 - Always use `uv run` to execute Python commands
 - Replace YYYY-MM-DD with today's actual date
-- This skill writes to `raw/` only. It does NOT touch `kb/` or `daily/`.
+- This skill writes to `raw/` only. It does NOT touch `kb/`.
 - The `_browse.md` is for the user to quickly scan and decide what to `/summary` deeper.

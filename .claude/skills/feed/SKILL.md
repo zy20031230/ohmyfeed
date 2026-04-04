@@ -26,11 +26,11 @@ ls raw/YYYY-MM-DD/ | wc -l
 Read raw data, user profile, and interests. Then compile to kb/ following the /kb skill instructions for Phase 2.
 
 **Step 3: Digest** (invoke /kb digest)
-Generate daily digest to `daily/YYYY-MM-DD.md` following the /kb skill instructions.
+Generate daily digest to `kb/daily/YYYY-MM-DD.md` following the /kb skill instructions.
 
 **Step 4: Commit**
 ```bash
-git add raw/ kb/ daily/
+git add raw/ kb/
 git commit -m "digest: YYYY-MM-DD daily feed"
 ```
 
@@ -68,6 +68,6 @@ Delegates to /kb: run kb health check.
 ## Important Notes
 
 - Always use `uv run` to execute Python commands
-- The fetch layer writes to `raw/`, the kb layer reads from `raw/` and writes to `kb/` and `daily/`
+- The fetch layer writes to `raw/`, the kb layer reads from `raw/` and writes to `kb/` (including `kb/daily/`)
 - Replace YYYY-MM-DD with today's actual date
 - The entire project root is an Obsidian vault
