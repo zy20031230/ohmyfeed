@@ -11,8 +11,11 @@ sources:
   - url: https://www.interconnects.ai/archive
     note: "Nathan Lambert 的 AI/RLHF/模型对齐博客，每次出现时汇报所有新文章"
 
+  - url: https://papers.cool/arxiv/cs.AI
+    note: "每天从 cs.AI 最新论文中挑选 10 篇最符合用户兴趣的内容（AI/LLM/Agent/Safety/RLHF）"
+
 interests:
-  - "AI / LLM / Agent"
+  - "AI / LLM / Agent / Safety"
   - "创业与产品设计"
   - "科技行业动态"
   - "经济入门（用简单语言解释）"
