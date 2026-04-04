@@ -10,6 +10,7 @@ from ohmyfeed.config import FeedsConfig
 from ohmyfeed.discovery import detect_source_type
 from ohmyfeed.fetchers.rss import fetch_rss
 from ohmyfeed.fetchers.browser import fetch_page_sync
+from ohmyfeed.fetchers.deep import deep_fetch_page_sync
 from ohmyfeed.fetchers.arxiv import fetch_papers_cool
 from ohmyfeed.fetchers.follow_builders import fetch_follow_builders
 from ohmyfeed.models import FeedSource, FetchedItem, FetchResult, SourceType
@@ -96,6 +97,10 @@ def _fetch_source(
         return fetch_rss(source)
     elif source_type == SourceType.ARXIV:
         return fetch_papers_cool(source)
+    elif source.deep:
+        # Deep fetch: follow outlinks from listing pages
+        print(f"  [deep mode] max {source.deep_max} articles")
+        return deep_fetch_page_sync(source, source_type, assets_dir)
     else:
         # Both WEB and SOCIAL use Playwright
         return fetch_page_sync(source, source_type, assets_dir)

@@ -25,10 +25,17 @@ class SourceType(Enum):
 class FeedSource:
     url: str
     note: str = ""
+    deep: bool = False
+    deep_max: int = 10
 
     @classmethod
     def from_dict(cls, data: dict) -> FeedSource:
-        return cls(url=data["url"], note=data.get("note", ""))
+        return cls(
+            url=data["url"],
+            note=data.get("note", ""),
+            deep=data.get("deep", False),
+            deep_max=data.get("deep_max", 10),
+        )
 
 
 @dataclass
