@@ -138,6 +138,22 @@ For when the user just wants to jot down a thought without a full summary.
 
 3. Don't commit on every note — just save the file. The user can commit when ready.
 
+### `/summary` and kb/ integration
+
+When generating a summary (any subcommand), also consider writing directly to kb/:
+
+1. **If the summary is about a topic already in kb/**: Update the wiki item's body or add a `## User Commentary` section with new insights from the discussion.
+
+2. **If the discussion produced new ideas**: Append to `kb/notes/ideas/_index.md` under `## Open`:
+   ```
+   - YYYY-MM-DD — <idea title>
+     灵感: [[slug]]  Tags: #tag1 #tag2
+   ```
+
+3. **If the summary covers a new article/paper not yet in kb/**: Create a new wiki item file directly at `kb/wiki/items/<kind>/<topic>/<slug>.md` with proper frontmatter, and update the relevant indexes.
+
+The summary still writes to `raw/YYYY-MM-DD/` as before (for archival), but now ALSO writes to `kb/` in real-time so knowledge doesn't wait for the next `/kb compile` cycle.
+
 ## Writing Style
 
 - Match the user's language preference (Chinese for summaries, English for technical terms)
