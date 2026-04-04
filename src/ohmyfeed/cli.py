@@ -50,7 +50,6 @@ def main():
 
     kb_ingest = kb_sub.add_parser("ingest", help="Process clipped/ inbox")
 
-    kb_rebuild = kb_sub.add_parser("rebuild-index", help="Rebuild kb/_index.md")
 
     args = parser.parse_args()
 
@@ -93,11 +92,7 @@ def cmd_serve(args):
 
 def cmd_kb(args):
     """Knowledge base operations."""
-    if args.kb_command == "rebuild-index":
-        from ohmyfeed.kb import rebuild_index
-        path = rebuild_index()
-        print(f"[ohmyfeed] Index rebuilt: {path}")
-    elif args.kb_command == "compile":
+    if args.kb_command == "compile":
         from ohmyfeed.kb.ingest import scan_raw_items, scan_clipped_items
         raw_dir = ROOT_DIR / "raw"
         items = scan_raw_items(raw_dir, date_str=args.date)
@@ -111,7 +106,7 @@ def cmd_kb(args):
         for item in clipped:
             print(f"  - {item.get('title', 'Untitled')} ({item.get('url', 'no url')})")
     else:
-        print("Usage: ohmyfeed kb {compile|ingest|rebuild-index}")
+        print("Usage: ohmyfeed kb {compile|ingest}")
 
 
 if __name__ == "__main__":

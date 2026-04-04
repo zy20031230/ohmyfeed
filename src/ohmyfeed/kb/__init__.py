@@ -1,14 +1,22 @@
-"""Knowledge base subpackage — compile raw content into Obsidian wiki."""
+"""Knowledge base subpackage.
+
+kb/ is a pure-markdown Obsidian wiki managed directly by Claude Code.
+This package provides scan utilities for the CLI and path constants.
+"""
 
 from ohmyfeed.kb.compiler import (
-    ensure_item,
-    update_topic,
-    update_source,
-    rebuild_index,
+    KB_ROOT,
+    WIKI_DIR,
+    ITEMS_DIR,
+    TOPICS_DIR,
+    SOURCES_DIR,
+    NOTES_DIR,
+    DAILY_DIR,
 )
 from ohmyfeed.kb.ingest import scan_raw_items, scan_clipped_items, mark_as_ingested
 
 __all__ = [
-    "ensure_item", "update_topic", "update_source", "rebuild_index",
+    "KB_ROOT", "WIKI_DIR", "ITEMS_DIR", "TOPICS_DIR", "SOURCES_DIR",
+    "NOTES_DIR", "DAILY_DIR",
     "scan_raw_items", "scan_clipped_items", "mark_as_ingested",
 ]
