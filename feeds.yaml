@@ -5,6 +5,9 @@ sources:
   - url: https://paulgraham.com
     note: "Paul Graham 的最新文章"
 
+  - url: https://x.com/karpathy
+    note: "Andrej Karpathy 的推文动态，AI/LLM/教育相关内容"
+
 interests:
   - "AI / LLM / Agent"
   - "创业与产品设计"
