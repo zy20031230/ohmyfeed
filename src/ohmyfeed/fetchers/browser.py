@@ -16,12 +16,25 @@ from ohmyfeed.screenshot import take_screenshot, download_images
 
 
 def _get_proxy() -> Optional[dict]:
-    """Read proxy settings from environment variables (http_proxy / https_proxy)."""
+    """Read proxy settings from environment variables.
+
+    Playwright needs username/password extracted from the URL separately,
+    unlike curl which handles user:pass@host inline.
+    """
+    from urllib.parse import urlparse
+
     proxy_url = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") \
         or os.environ.get("http_proxy") or os.environ.get("HTTP_PROXY")
-    if proxy_url:
-        return {"server": proxy_url}
-    return None
+    if not proxy_url:
+        return None
+
+    parsed = urlparse(proxy_url)
+    proxy: dict = {"server": f"{parsed.scheme}://{parsed.hostname}:{parsed.port}"}
+    if parsed.username:
+        proxy["username"] = parsed.username
+    if parsed.password:
+        proxy["password"] = parsed.password
+    return proxy
 
 
 async def fetch_page(
@@ -46,7 +59,10 @@ async def fetch_page(
             html = await page.content()
             title = await page.title()
 
-            content = extract_text(html, url=source.url)
+            # Get innerText as fallback for JS-heavy pages
+            inner_text = await page.evaluate("document.body ? document.body.innerText : ''")
+
+            content = extract_text(html, url=source.url, inner_text=inner_text)
             outlinks = extract_outlinks(html, base_url=source.url)
             image_urls = extract_image_urls(html, base_url=source.url)
 
