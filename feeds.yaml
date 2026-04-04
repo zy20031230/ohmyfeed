@@ -19,3 +19,6 @@ interests:
   - "创业与产品设计"
   - "科技行业动态"
   - "经济入门（用简单语言解释）"
+
+follow_builders:
+  enabled: true

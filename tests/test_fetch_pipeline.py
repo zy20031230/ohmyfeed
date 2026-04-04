@@ -62,3 +62,38 @@ def test_pipeline_handles_fetch_error(tmp_path):
 
     assert isinstance(result, FetchResult)
     assert len(result.items) == 0
+
+
+def test_pipeline_includes_follow_builders(tmp_path):
+    config = FeedsConfig(
+        sources=[],
+        interests=["AI"],
+        follow_builders_enabled=True,
+    )
+
+    fb_item = _make_item(
+        "https://x.com/karpathy/status/123",
+        "Karpathy tweet",
+        SourceType.FOLLOW_BUILDERS,
+    )
+
+    with patch("ohmyfeed.fetch_pipeline.fetch_follow_builders") as mock_fb:
+        mock_fb.return_value = [fb_item]
+        result = run_fetch_pipeline(config, data_dir=tmp_path, date_str="2026-04-04")
+
+    assert len(result.items) == 1
+    assert result.items[0].source_type == SourceType.FOLLOW_BUILDERS
+
+
+def test_pipeline_skips_follow_builders_when_disabled(tmp_path):
+    config = FeedsConfig(
+        sources=[],
+        interests=[],
+        follow_builders_enabled=False,
+    )
+
+    with patch("ohmyfeed.fetch_pipeline.fetch_follow_builders") as mock_fb:
+        result = run_fetch_pipeline(config, data_dir=tmp_path, date_str="2026-04-04")
+
+    mock_fb.assert_not_called()
+    assert len(result.items) == 0

@@ -11,6 +11,7 @@ from ohmyfeed.discovery import detect_source_type
 from ohmyfeed.fetchers.rss import fetch_rss
 from ohmyfeed.fetchers.browser import fetch_page_sync
 from ohmyfeed.fetchers.arxiv import fetch_papers_cool
+from ohmyfeed.fetchers.follow_builders import fetch_follow_builders
 from ohmyfeed.models import FeedSource, FetchedItem, FetchResult, SourceType
 
 
@@ -35,6 +36,16 @@ def run_fetch_pipeline(
             print(f"  → Got {len(items)} items")
         except Exception as e:
             print(f"  → Error: {e}")
+
+    # Follow-builders integration
+    if config.follow_builders_enabled:
+        print("[ohmyfeed] Fetching follow-builders feed...")
+        try:
+            fb_items = fetch_follow_builders()
+            all_items.extend(fb_items)
+            print(f"  → Got {len(fb_items)} items from follow-builders")
+        except Exception as e:
+            print(f"  → follow-builders error: {e}")
 
     result = FetchResult(date=date_str, items=all_items)
 

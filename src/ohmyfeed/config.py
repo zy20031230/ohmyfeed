@@ -14,6 +14,7 @@ from ohmyfeed.models import FeedSource
 class FeedsConfig:
     sources: list[FeedSource] = field(default_factory=list)
     interests: list[str] = field(default_factory=list)
+    follow_builders_enabled: bool = False
 
 
 @dataclass
@@ -49,7 +50,9 @@ def load_feeds_config(path: Path) -> FeedsConfig:
     raw = yaml.safe_load(path.read_text())
     sources = [FeedSource.from_dict(s) for s in raw.get("sources", [])]
     interests = raw.get("interests", []) or []
-    return FeedsConfig(sources=sources, interests=interests)
+    fb = raw.get("follow_builders", {}) or {}
+    fb_enabled = fb.get("enabled", False)
+    return FeedsConfig(sources=sources, interests=interests, follow_builders_enabled=fb_enabled)
 
 
 def _parse_frontmatter(text: str) -> tuple[dict, str]:
