@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -14,14 +15,24 @@ from ohmyfeed.extractor import extract_text, extract_outlinks, extract_image_url
 from ohmyfeed.screenshot import take_screenshot, download_images
 
 
+def _get_proxy() -> Optional[dict]:
+    """Read proxy settings from environment variables (http_proxy / https_proxy)."""
+    proxy_url = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY") \
+        or os.environ.get("http_proxy") or os.environ.get("HTTP_PROXY")
+    if proxy_url:
+        return {"server": proxy_url}
+    return None
+
+
 async def fetch_page(
     source: FeedSource,
     source_type: SourceType,
     assets_dir: Optional[Path] = None,
 ) -> list[FetchedItem]:
     """Fetch a web page using Playwright headless browser."""
+    proxy = _get_proxy()
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
+        browser = await p.chromium.launch(headless=True, proxy=proxy)
         context = await browser.new_context(
             user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
             viewport={"width": 1280, "height": 900},
