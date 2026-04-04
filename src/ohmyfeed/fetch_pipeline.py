@@ -8,9 +8,9 @@ from pathlib import Path
 
 from ohmyfeed.config import FeedsConfig
 from ohmyfeed.discovery import detect_source_type
-from ohmyfeed.fetcher_rss import fetch_rss
-from ohmyfeed.fetcher_browser import fetch_page_sync
-from ohmyfeed.fetcher_arxiv import fetch_papers_cool
+from ohmyfeed.fetchers.rss import fetch_rss
+from ohmyfeed.fetchers.browser import fetch_page_sync
+from ohmyfeed.fetchers.arxiv import fetch_papers_cool
 from ohmyfeed.models import FeedSource, FetchedItem, FetchResult, SourceType
 
 
