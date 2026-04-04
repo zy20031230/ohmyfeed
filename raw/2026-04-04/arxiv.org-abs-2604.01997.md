@@ -3,7 +3,7 @@ title: "GenGait: A Transformer-Based Model for Human Gait Anomaly Detection and 
 url: https://arxiv.org/abs/2604.01997
 source_url: https://papers.cool/arxiv/cs.AI
 source_type: arxiv
-fetched_at: 2026-04-04T06:48:09.388724+00:00
+fetched_at: 2026-04-04T09:09:41.227549+00:00
 note: "每天从 cs.AI 最新论文中挑选 10 篇最符合用户兴趣的内容（AI/LLM/Agent/Safety/RLHF）"
 ---
 

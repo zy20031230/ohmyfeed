@@ -3,7 +3,7 @@ title: "VISTA: Visualization of Token Attribution via Efficient Analysis"
 url: https://arxiv.org/abs/2604.02217
 source_url: https://papers.cool/arxiv/cs.AI
 source_type: arxiv
-fetched_at: 2026-04-04T06:48:09.388697+00:00
+fetched_at: 2026-04-04T09:09:41.227472+00:00
 note: "每天从 cs.AI 最新论文中挑选 10 篇最符合用户兴趣的内容（AI/LLM/Agent/Safety/RLHF）"
 ---
 
