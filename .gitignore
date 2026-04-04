@@ -7,3 +7,7 @@ data/raw/
 .superpowers/
 node_modules/
 .env
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/
+.obsidian/core-plugins-migration.json

@@ -10,6 +10,7 @@ from ohmyfeed.config import FeedsConfig
 from ohmyfeed.discovery import detect_source_type
 from ohmyfeed.fetcher_rss import fetch_rss
 from ohmyfeed.fetcher_browser import fetch_page_sync
+from ohmyfeed.fetcher_arxiv import fetch_papers_cool
 from ohmyfeed.models import FeedSource, FetchedItem, FetchResult, SourceType
 
 
@@ -37,10 +38,18 @@ def run_fetch_pipeline(
 
     result = FetchResult(date=date_str, items=all_items)
 
-    # Save to JSON
-    output_dir = data_dir / "raw" / date_str
-    output_dir.mkdir(parents=True, exist_ok=True)
-    result.save_json(output_dir / "items.json")
+    # Save to JSON (legacy)
+    json_dir = data_dir / "raw" / date_str
+    json_dir.mkdir(parents=True, exist_ok=True)
+    result.save_json(json_dir / "items.json")
+
+    # Save each item as Markdown to raw/ vault directory
+    raw_vault_dir = Path("raw") / date_str
+    raw_vault_dir.mkdir(parents=True, exist_ok=True)
+    for item in all_items:
+        md_path = raw_vault_dir / f"{item.source_slug}.md"
+        md_path.write_text(item.to_markdown(), encoding="utf-8")
+        print(f"  → Saved raw: {md_path}")
 
     # Save metadata
     metadata = {
@@ -49,11 +58,12 @@ def run_fetch_pipeline(
         "items_count": len(all_items),
         "interests": config.interests,
     }
-    (output_dir / "metadata.json").write_text(
+    (json_dir / "metadata.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2)
     )
 
     print(f"[ohmyfeed] Fetch complete: {len(all_items)} items from {len(config.sources)} sources")
+    print(f"[ohmyfeed] Done. {len(all_items)} items saved to {json_dir / 'items.json'}")
     return result
 
 
@@ -63,6 +73,8 @@ def _fetch_source(
     """Fetch a single source based on its detected type."""
     if source_type == SourceType.RSS:
         return fetch_rss(source)
+    elif source_type == SourceType.ARXIV:
+        return fetch_papers_cool(source)
     else:
         # Both WEB and SOCIAL use Playwright
         return fetch_page_sync(source, source_type, assets_dir)

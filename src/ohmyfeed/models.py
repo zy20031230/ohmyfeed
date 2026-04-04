@@ -3,17 +3,20 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
 from typing import Optional
+from urllib.parse import urlparse
 
 
 class SourceType(Enum):
     RSS = "rss"
     SOCIAL = "social"
     WEB = "web"
+    ARXIV = "arxiv"
 
 
 @dataclass
@@ -67,6 +70,46 @@ class FetchedItem:
             screenshot=data.get("screenshot"),
             outlinks=data.get("outlinks", []),
         )
+
+    @property
+    def source_slug(self) -> str:
+        """Generate a filesystem-safe slug from source URL."""
+        parsed = urlparse(self.source_url)
+        domain = (parsed.hostname or "unknown").removeprefix("www.")
+        path = parsed.path.strip("/").replace("/", "-")
+        slug = f"{domain}" + (f"-{path}" if path else "")
+        return re.sub(r"[^a-zA-Z0-9._-]", "-", slug)
+
+    def to_markdown(self) -> str:
+        """Serialize this item as a Markdown file with YAML frontmatter."""
+        lines = [
+            "---",
+            f"title: \"{self.title}\"",
+            f"url: {self.url}",
+            f"source_url: {self.source_url}",
+            f"source_type: {self.source_type.value}",
+            f"fetched_at: {self.fetched_at.isoformat()}",
+        ]
+        if self.source_note:
+            lines.append(f"note: \"{self.source_note}\"")
+        if self.images:
+            lines.append(f"images: {json.dumps(self.images)}")
+        if self.screenshot:
+            lines.append(f"screenshot: {self.screenshot}")
+        lines.append("---")
+        lines.append("")
+        lines.append(f"# {self.title}")
+        lines.append("")
+        if self.content:
+            lines.append(self.content)
+            lines.append("")
+        if self.outlinks:
+            lines.append("## Outlinks")
+            lines.append("")
+            for link in self.outlinks:
+                lines.append(f"- {link}")
+            lines.append("")
+        return "\n".join(lines)
 
 
 @dataclass

@@ -18,13 +18,22 @@ SOCIAL_DOMAINS = {
     "m.weibo.com",
 }
 
+ARXIV_DOMAINS = {
+    "papers.cool",
+    "www.papers.cool",
+}
+
 RSS_PATH_HINTS = {"/feed", "/rss", "/atom.xml", "/feed.xml", "/rss.xml", "/index.xml"}
 
 
 def detect_source_type(url: str) -> SourceType:
-    """Detect whether a URL is RSS, social media, or generic web."""
+    """Detect whether a URL is RSS, social media, arxiv, or generic web."""
     parsed = urlparse(url)
     domain = parsed.hostname or ""
+
+    # Check arxiv / papers.cool
+    if domain in ARXIV_DOMAINS and "/arxiv/" in parsed.path:
+        return SourceType.ARXIV
 
     # Check social media domains
     if domain in SOCIAL_DOMAINS:
