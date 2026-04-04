@@ -1,6 +1,6 @@
 ---
 updated: 2026-04-04
-item_count: 12
+item_count: 18
 ---
 
 # Wiki Index
@@ -21,3 +21,9 @@ item_count: 12
 | reasoning-trace-inversion | Answering the Wrong Question: Reasoning Trace Inversion for Abstention in LLMs | 2026-04-04 | paper | llm | llm,reasoning,abstention,safety |
 | self-preservation-bias-llm | Quantifying Self-Preservation Bias in Large Language Models | 2026-04-04 | paper | ai-safety | ai-safety,llm,alignment,bias |
 | sensemath-number-sense | SenseMath: Do LLMs Have Number Sense? | 2026-04-04 | paper | llm | llm,reasoning,math,evaluation |
+| agentic-safety-field-map | Agentic Safety 领域脉络图：8 大方向与引用关系 | 2026-03-11 | article | agentic-safety | agentic-safety,survey,field-map,prompt-injection,guardrails |
+| agentic-safety-final-survey | Agentic Safety 最终综述：9 大领域文献地图 | 2026-03-12 | article | agentic-safety | agentic-safety,survey,comprehensive,benchmark |
+| agentic-safety-restriction-methods | Agentic Safety 限制方法综述：9 条技术路线 | 2026-03-11 | article | agentic-safety | agentic-safety,restriction,guardrails,formal-verification |
+| agentic-safety-milestones-2023-2026 | Agentic Safety 里程碑：2023-2026 四阶段 | 2026-03-11 | article | agentic-safety | agentic-safety,milestones,history |
+| agentic-safety-recent-90-days | Agentic Safety 近 90 天论文 | 2026-03-11 | article | agentic-safety | agentic-safety,recent,tool-call-safety,trajectory |
+| neutral-intent-agent-safety | Neutral-Intent Agent Safety：中立意图下的安全 | 2026-03-12 | article | agentic-safety | agentic-safety,neutral-intent,underspecified,research-direction |

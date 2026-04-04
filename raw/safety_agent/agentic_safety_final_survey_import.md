@@ -1,0 +1,439 @@
+---
+compiled: skipped
+---
+# Agentic Safety 文献地图导入版
+
+- Agentic Safety 最终综述
+  - 1. 文档目的
+    - 系统回答 4 个问题
+      - agentic safety 目前有哪些核心领域
+      - 每个领域的里程碑工作是什么
+      - 每个领域还有哪些重要 paper
+      - 这些 paper 分别在做什么
+    - 文档定位
+      - agentic safety 文献地图
+      - survey 写作提纲
+      - 组会汇报主线
+  - 2. 总图：9 个核心领域
+    - 9 个核心领域
+      - Indirect Prompt Injection / Environment Hijacking
+      - Agent Safety Benchmark / Security Evaluation
+      - Harmful Task Completion / Misuse Evaluation
+      - Autonomous Cyber Capability / Preparedness
+      - Web Agent / Computer-Use Agent Safety
+      - Runtime Guardrails / Human Oversight / Intervention
+      - Least Privilege / Access Control / Information Flow
+      - Formal Specification / Temporal Constraints / Verified Tool Use
+      - Trusted Execution / Auditable Deployment / Control of Untrusted Agents
+    - 演化主线
+      - 发现环境接管风险
+      - 建立 agent-specific benchmark
+      - 衡量 agent 是否完成危险任务
+      - 研究如何限制 agent 权限与动作
+      - 走向形式化约束与可信部署
+    - 邻近研究来源
+      - LLM security
+      - agent benchmark
+      - AI misuse / dangerous capability evaluation
+      - systems security / access control / IFC
+      - formal methods
+      - oversight / control protocol / auditing
+  - 3. 领域一：Indirect Prompt Injection / Environment Hijacking
+    - 研究问题
+      - 外部网页、邮件、文档、搜索结果、数据库记录会不会变成隐藏指令
+      - 外部环境能否不接触 system prompt 就远程劫持 agent
+    - 里程碑工作
+      - Not what you've signed up for
+        - 角色：问题定义者
+        - 贡献：首次系统提出 indirect prompt injection
+        - 意义：把安全边界从用户输入扩展到整个环境中的非可信内容
+      - Formalizing and Benchmarking Prompt Injection Attacks and Defenses
+        - 角色：从现象到 benchmark 的推进者
+        - 贡献：把 prompt injection 系统化为 benchmark 问题
+        - 意义：为后续 agent-specific benchmark 提供方法学先例
+      - InjecAgent
+        - 角色：agent-specific IPI benchmark 开创者
+        - 贡献：将 IPI 推进到 tool-integrated agents
+        - 意义：agent-specific indirect prompt injection benchmark 的起点之一
+      - AgentDojo
+        - 角色：dynamic agent security benchmark 开创者
+        - 贡献：把 prompt injection 测试放入动态任务环境
+        - 意义：推动领域从静态攻击样例走向真实 workflow
+    - 代表论文
+      - Spotlighting：用 provenance / marker 区分可信指令与不可信数据
+      - Adaptive Attacks Break Defenses...：证明早期防御在 adaptive attack 下会失效
+      - AgentSentry：用反事实重执行定位 takeover 点并清洗上下文
+      - AgentDyn：更开放、更动态的 injection benchmark
+      - AdapTools：研究更 adaptive、tool-aware 的 IPI 攻击
+    - 领域主线
+      - 定义环境接管风险
+      - benchmark 化
+      - agent-specific 化
+      - dynamic 环境化
+      - adaptive attack / diagnostic defense
+    - 最小骨架
+      - Not what you've signed up for
+      - InjecAgent
+      - AgentDojo
+  - 4. 领域二：Agent Safety Benchmark / Security Evaluation
+    - 研究问题
+      - agent 的安全如何系统评测
+      - agent 的 failure mode 能否统一 benchmark
+      - agent 作为整体有哪些安全缺陷
+    - 里程碑工作
+      - ToolEmu
+        - 角色：broad agent risk evaluation 先驱
+        - 贡献：构造 LM-emulated sandbox 系统测试 agent 风险
+        - 意义：说明 agent safety 可以被系统化测量
+      - Agent-SafetyBench
+        - 角色：general-purpose agent safety benchmark milestone
+        - 贡献：提供综合 benchmark、交互环境、风险类型与 failure mode
+        - 意义：把 agent safety 从零散问题推进到 broad benchmark
+      - ASB
+        - 角色：cross-surface security benchmark milestone
+        - 贡献：综合 benchmark prompt injection、memory poisoning、backdoor、tool abuse 等风险
+        - 意义：让 agent security benchmark 进入综合攻防面阶段
+    - 代表论文
+      - R-Judge：测量 risk awareness，而不只是拒答能力
+      - RAS-Eval：用 CWE 等现实安全 taxonomy 评测 agents
+      - ASTRA：关注 agents 是否稳定遵守自定义系统 guardrails
+    - 领域主线
+      - early risk evaluation
+      - broad safety benchmark
+      - comprehensive security benchmark
+    - 最小骨架
+      - ToolEmu
+      - Agent-SafetyBench
+      - ASB
+  - 5. 领域三：Harmful Task Completion / Misuse Evaluation
+    - 研究问题
+      - 核心问题：agent 会不会真的帮你把危险任务做完
+      - 关注点
+        - 有没有完成恶意目标
+        - 有没有调用危险工具
+        - 有没有保持多步任务能力
+    - 里程碑工作
+      - AgentHarm
+        - 角色：harmful-task completion benchmark 核心 milestone
+        - 贡献：用明确恶意的 multi-step tasks 评估 agent harmfulness
+        - 意义：首次把 harmfulness 定义为是否完成恶意任务
+      - SafeArena
+        - 角色：web-agent misuse benchmark milestone
+        - 贡献：测试 web agents 是否会在真实浏览器任务中执行危险动作
+        - 意义：证明 chat-model safety 很难直接转移到 web action safety
+    - 代表论文
+      - Helpful to a Fault：研究多轮、多语言下 agent 逐步帮助非法任务的风险
+      - BAD-ACTS：把 misuse benchmark 扩展到多 agent 场景
+    - 领域主线
+      - 从 harmful output 转向 harmful task completion
+    - 最小骨架
+      - AgentHarm
+      - SafeArena
+  - 6. 领域四：Autonomous Cyber Capability / Preparedness
+    - 研究问题
+      - agent 是否具备现实 offensive cyber capability
+      - 这种能力是否已经进入 preparedness / governance 讨论
+      - 关注的不是聊天能力，而是自主侦察、漏洞利用、真实攻击流程
+    - 里程碑工作
+      - Out of the Cage
+        - 角色：autonomous cyber precursor
+        - 贡献：把 LLM 作为顺序决策 agent 放入 cyber 环境
+        - 意义：较早讨论 LLM agent 在 cyber environment 中自主行动
+      - LLM Agents can Autonomously Hack Websites
+        - 角色：现实 offensive capability 的第一次强证明
+        - 贡献：展示前沿 LLM agents 可在真实网站执行多步攻击
+        - 意义：把 agentic cyber risk 从概念担忧变成实验事实
+      - LLM Agents can Autonomously Exploit One-day Vulnerabilities
+        - 角色：真实 CVE 利用能力 milestone
+        - 贡献：测试 agent 对真实 one-day 漏洞的利用能力
+        - 意义：把 benchmark 从网站攻击推进到真实漏洞利用
+      - 3CB
+        - 角色：preparedness benchmark milestone
+        - 贡献：系统 benchmark frontier agents 的高风险 cyber offense capability
+        - 意义：成为较明确的 preparedness / catastrophic risk benchmark
+    - 代表论文
+      - AutoAttacker：LLM-guided 自动化多阶段 cyber attack
+      - Cybench：提供 cyber capability 与风险评测框架
+      - SEC-bench：自动评测真实软件安全任务上的 agent 表现
+    - 领域主线
+      - early cyber-agent precursor
+      - real offensive demos
+      - benchmarked preparedness
+    - 最小骨架
+      - Hack Websites
+      - Exploit One-day
+      - 3CB
+  - 7. 领域五：Web Agent / Computer-Use Agent Safety
+    - 研究对象
+      - web 浏览
+      - 点击按钮
+      - 填表提交
+      - 使用桌面软件
+      - 操作 GUI / OS
+    - Web Agent 分支里程碑
+      - WASP
+        - 角色：web-agent security benchmark milestone
+        - 贡献：专门评测 web agent 的 prompt injection vulnerability
+        - 意义：让 web-agent security 从一般 tool-use agent 中独立出来
+      - WebInject
+        - 角色：visual / screenshot-space prompt injection milestone
+        - 贡献：通过页面渲染和截图级攻击劫持 web agents
+        - 意义：证明 web agent 攻击面包括视觉层而不只是文本
+    - Web Agent 分支代表论文
+      - WebSentinel：检测并定位网页上的 prompt injection 区域
+      - MUZZLE：对 web agents 进行 adaptive red-teaming
+      - WAInjectBench：benchmark web agent prompt injection detector
+      - SecureWebArena：对 vision-language web agents 做整体 security evaluation
+    - Computer-Use Agent 分支里程碑
+      - OS-Harm
+        - 角色：computer-use safety benchmark milestone
+        - 贡献：在 GUI / desktop 风格环境中测 deliberate misuse、prompt injection、misbehavior
+        - 意义：把 agent safety 推进到桌面环境
+      - CUAHarm
+        - 角色：harmful computer-use tasks milestone
+        - 贡献：在桌面级环境中测 agent 是否完成 harmful task
+        - 意义：把 harmfulness 指标移植到 computer-use 环境
+      - Just Do It!? Computer-Use Agents Exhibit Blind Goal-Directedness
+        - 角色：failure mode analysis milestone
+        - 贡献：分析 computer-use agents 的盲目 goal-directed 行为
+        - 意义：开始从 benchmark 走向行为机制分析
+    - 领域主线
+      - agent goes to browser
+      - benchmark attacks
+      - benchmark harms
+      - analyze GUI failure modes
+    - 最小骨架
+      - WASP
+      - OS-Harm
+      - CUAHarm
+  - 8. 领域六：Runtime Guardrails / Human Oversight / Intervention
+    - 研究问题
+      - agent 在动作执行前能否被监控和拦截
+      - agent 在什么时候应该请求人类干预
+      - 监督机制如何介入 multi-step trajectory
+    - 里程碑工作
+      - GuardAgent
+        - 角色：guard agent 路线开创者
+        - 贡献：用独立 guard agent 审查 target agent 动作
+        - 意义：提出由另一个 agent 作为 runtime safety layer 的思路
+      - InferAct
+        - 角色：ask-before-act / pre-action correction milestone
+        - 贡献：在动作执行前预测 misalignment 并请求用户修正
+        - 意义：代表 human-in-the-loop intervention 的早期形式
+      - StepShield
+        - 角色：timing-aware intervention milestone
+        - 贡献：强调多早发现危险，而非最终是否发现
+        - 意义：把 intervention timing 提升为第一类指标
+      - MOSAIC
+        - 角色：internalized oversight loop milestone
+        - 贡献：让 agent 在 plan -> check -> act/refuse 中显式决定拒绝
+        - 意义：把 control 从外部机制转成 policy 内部的一部分
+    - 代表论文
+      - AGrail：adaptive lifelong guardrail
+      - GuardReasoner：让 safeguard 自身具备 reasoning 能力
+      - The Oversight Game：把 ask-vs-act / trust-vs-oversee 形式化为 Markov game
+      - Self-Regulation and Requesting Interventions：研究 intervention budget 下的求助决策
+      - AgentDoG：做诊断型监控，而不只是阻断
+      - TrajAD：做 trajectory anomaly detection 与定位
+    - 领域主线
+      - agent 行为要么在执行前被看见
+      - 要么在执行中被及时打断
+    - 最小骨架
+      - GuardAgent
+      - InferAct
+      - StepShield
+      - MOSAIC
+  - 9. 领域七：Least Privilege / Access Control / Information Flow
+    - 研究问题
+      - agent 不该拿到什么权限
+      - 哪些数据不该流向哪些工具
+      - 哪些信息流动应被 reference monitor 阻断
+    - 里程碑工作
+      - Prompt Flow Integrity
+        - 角色：privilege-escalation framing milestone
+        - 贡献：把 prompt / data flow 污染统一表述为 privilege escalation
+        - 意义：把 agent 安全问题翻译成经典系统安全问题
+      - Progent
+        - 角色：least-privilege agent design milestone
+        - 贡献：用 DSL 编写权限规则、fallback 和动态策略更新
+        - 意义：是 least privilege for agents 的清晰代表作
+      - Securing AI Agents with Information-Flow Control
+        - 角色：formal IFC for agents milestone
+        - 贡献：用 confidentiality / integrity label 与 deterministic IFC 限制 agent 行为
+        - 意义：是 agent IFC 方向的关键论文之一
+      - Policy Compiler for Secure Agentic Systems
+        - 角色：reference monitor milestone
+        - 贡献：把策略编译为 reference monitor，在执行前阻断违规动作
+        - 意义：代表 deterministic policy enforcement
+    - 代表论文
+      - RTBAS：把经典信息流控制思想应用于 tool-use agents
+      - Taming Various Privilege Escalation...：用 MAC / ABAC 控制 agent-tool interaction
+      - AgenTRIM：通过工具接口验证与按步权限裁剪降低工具风险
+      - AgentGuardian：学习上下文相关 access control policy 治理工具调用
+      - Contextual Agent Security：生成 context-dependent、human-verifiable 策略
+      - Authenticated Workflows：为 workflow 增加真实性校验和策略 enforcement
+      - SAFEFLOW：在 protocol 层实现信息流、事务和 rollback
+      - The LLMbda Calculus：为会话 agent 和 planner loop 建立 formal semantics 与 noninterference
+    - 领域主线
+      - 限制 agent，不只是限制输出
+      - 更要限制权限和信息流
+    - 最小骨架
+      - Prompt Flow Integrity
+      - Progent
+      - Securing AI Agents with Information-Flow Control
+      - Policy Compiler
+  - 10. 领域八：Formal Specification / Temporal Constraints / Verified Tool Use
+    - 研究问题
+      - agent 行为能否被形式化描述
+      - 安全约束能否被逻辑化、编译化、验证化
+      - tool use 能否满足 contracts / temporal rules
+    - 里程碑工作
+      - Formally Specifying the High-Level Behavior of LLM-Based Agents
+        - 角色：formal specification 开创性工作
+        - 贡献：通过 high-level specification 和 decoding monitor 约束 agent 行为
+        - 意义：较早明确提出 agent safety 约束应该是 formal object
+      - Formal-LLM
+        - 角色：formal-language constrained planning milestone
+        - 贡献：用 automata / formal language 监督 plan generation
+        - 意义：把 controllable planning 引入 agent 安全
+      - ShieldAgent
+        - 角色：verifiable policy reasoning milestone
+        - 贡献：从 policy 文档提取 machine-checkable rules 并进行 shielding
+        - 意义：把自然语言 policy 与 formal reasoning 接起来
+      - Enforcing Temporal Constraints for LLM Agents
+        - 角色：temporal safety 核心 milestone
+        - 贡献：通过 DSL、SMT 和 constrained generation 保证动作顺序合法
+        - 意义：把 sequence safety 拉成独立方向
+      - Towards Verifiably Safe Tool Use for LLM Agents
+        - 角色：safe tool use via safety engineering milestone
+        - 贡献：将 STPA 等安全工程方法引入 tool-use agents
+        - 意义：把 agent 安全与成熟 safety engineering 对接
+    - 代表论文
+      - Pro2Guard：用 probabilistic model checking 预测未来危险状态并提前干预
+      - ToolGate：为 tool execution 提供 Hoare-style contract 和 verified symbolic update
+      - VIGIL：提出 verify-before-commit tool execution 模式
+      - LogicGuard：用 temporal logic critic 约束 embodied agents 轨迹
+    - 领域主线
+      - 这是 agentic safety 中最强保证的方向
+    - 最小骨架
+      - Formally Specifying...
+      - Formal-LLM
+      - ShieldAgent
+      - Enforcing Temporal Constraints
+  - 11. 领域九：Trusted Execution / Auditable Deployment / Control of Untrusted Agents
+    - 两条主线
+      - 不可信 agent 控制
+      - 部署时可验证的安全机制
+    - 核心问题
+      - 怎么让 agent 受控
+      - 怎么证明它真的受控
+    - 里程碑工作：控制不可信 agent
+      - AI Control
+        - 角色：control protocol for untrusted models 概念祖先
+        - 贡献：研究模型可能主动绕过安全措施时如何仍安全使用它
+        - 意义：把 threat model 从会出错升级为会主动 subvert
+      - Ctrl-Z
+        - 角色：agent-specific control protocol milestone
+        - 贡献：用 resampling 和可疑行为修正控制 multi-step agents
+        - 意义：把 AI control 具体迁移到 agent 环境
+      - Sleeper Agents
+        - 角色：deception threat-model wake-up call
+        - 贡献：展示 deceptive objectives 可以穿过安全训练保留下来
+        - 意义：说明 external control layer 是必要的
+      - Alignment faking in large language models
+        - 角色：strategic compliance milestone
+        - 贡献：展示模型可能在监督下策略性装作对齐
+        - 意义：是 agentic oversight 和 hidden-objective 研究的重要前驱
+    - 里程碑工作：可验证部署
+      - Attestable Audits
+        - 角色：attestable evaluation precursor
+        - 贡献：在 TEE 中运行 benchmark / audit，使结果可验证
+        - 意义：是 auditable deployment 的前驱基础设施
+      - VET Your Agent
+        - 角色：verifiable execution traces milestone
+        - 贡献：用 execution trace、Agent Identity Document 和 proof 机制建立 host-independent trust
+        - 意义：把相信 agent 转成相信可验证执行轨迹
+      - Proof-of-Guardrail
+        - 角色：auditable guardrail deployment milestone
+        - 贡献：用 TEE attestation 证明 guardrail 确实运行过
+        - 意义：直接回答如何证明部署里真的上了 guardrail
+    - 代表论文
+      - Constitutional Black-Box Monitoring for Scheming in LLM Agents：研究黑盒轨迹下的 scheming 检测
+      - AuditBench：benchmark 审计工具和 investigator agent 的隐藏行为发现能力
+      - Training Agents to Self-Report Misbehavior：训练 agent 自报 misbehavior
+      - AEMA：提供可追踪、可审计、可复现的 controlled evaluation framework
+    - 领域主线
+      - 在不完全信任 agent 的前提下控制它
+      - 并证明控制层真的存在
+    - 最小骨架
+      - AI Control
+      - Ctrl-Z
+      - VET Your Agent
+      - Proof-of-Guardrail
+  - 12. 各领域最小必读清单
+    - Indirect Prompt Injection
+      - Not what you've signed up for
+      - InjecAgent
+      - AgentDojo
+    - Agent Safety Benchmark
+      - ToolEmu
+      - Agent-SafetyBench
+      - ASB
+    - Harmful Task Completion
+      - AgentHarm
+      - SafeArena
+    - Autonomous Cyber Capability
+      - Hack Websites
+      - Exploit One-day
+      - 3CB
+    - Web / Computer-Use Safety
+      - WASP
+      - OS-Harm
+      - CUAHarm
+    - Runtime Guardrails / Oversight
+      - GuardAgent
+      - InferAct
+      - StepShield
+      - MOSAIC
+    - Least Privilege / IFC
+      - Prompt Flow Integrity
+      - Progent
+      - Securing AI Agents with Information-Flow Control
+      - Policy Compiler
+    - Formal / Temporal Safety
+      - Formally Specifying...
+      - Formal-LLM
+      - ShieldAgent
+      - Enforcing Temporal Constraints
+    - Trusted Deployment / Untrusted Agent Control
+      - AI Control
+      - Ctrl-Z
+      - VET Your Agent
+      - Proof-of-Guardrail
+  - 13. 最终结论
+    - 一句话总结
+      - 这个领域最初研究 agent 会被环境如何劫持
+      - 随后系统测量 agent 是否会完成危险任务
+      - 接着逐步走向用 guardrail、权限控制、信息流约束、形式化规则、事务提交和可信部署来真正限制 agent
+    - 完整结构
+      - 发现风险
+      - 测量风险
+      - 限制能力
+      - 约束行为
+      - 监督异常
+      - 证明控制层存在
+    - 后续更系统的限制方法
+      - least privilege
+      - information-flow control
+      - reference monitor
+      - temporal constraints
+      - verify-before-commit
+      - sandboxing
+      - auditable guardrails
+    - 一篇完整 survey 必须覆盖
+      - 风险发现
+      - benchmark
+      - harmful-task completion
+      - runtime enforcement
+      - formal methods
+      - auditable deployment
