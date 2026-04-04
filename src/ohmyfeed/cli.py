@@ -39,12 +39,27 @@ def main():
         "--output-dir", default=str(ROOT_DIR / "output"), help="Output directory"
     )
 
+    # kb command
+    kb_parser = subparsers.add_parser("kb", help="Knowledge base operations")
+    kb_sub = kb_parser.add_subparsers(dest="kb_command")
+
+    kb_compile = kb_sub.add_parser("compile", help="Compile raw/ into kb/")
+    kb_compile.add_argument(
+        "--date", default=date.today().isoformat(), help="Date to compile (YYYY-MM-DD)"
+    )
+
+    kb_ingest = kb_sub.add_parser("ingest", help="Process clipped/ inbox")
+
+    kb_rebuild = kb_sub.add_parser("rebuild-index", help="Rebuild kb/_index.md")
+
     args = parser.parse_args()
 
     if args.command == "fetch":
         cmd_fetch(args)
     elif args.command == "serve":
         cmd_serve(args)
+    elif args.command == "kb":
+        cmd_kb(args)
     else:
         parser.print_help()
 
@@ -74,6 +89,29 @@ def cmd_serve(args):
     """Start local HTTP server for browsing output."""
     from ohmyfeed.serve import start_server
     start_server(output_dir=Path(args.output_dir), port=args.port)
+
+
+def cmd_kb(args):
+    """Knowledge base operations."""
+    if args.kb_command == "rebuild-index":
+        from ohmyfeed.kb import rebuild_index
+        path = rebuild_index()
+        print(f"[ohmyfeed] Index rebuilt: {path}")
+    elif args.kb_command == "compile":
+        from ohmyfeed.kb.ingest import scan_raw_items, scan_clipped_items
+        raw_dir = ROOT_DIR / "raw"
+        items = scan_raw_items(raw_dir, date_str=args.date)
+        clipped = scan_clipped_items(raw_dir)
+        print(f"[ohmyfeed] Found {len(items)} raw items + {len(clipped)} clipped items to compile")
+    elif args.kb_command == "ingest":
+        from ohmyfeed.kb.ingest import scan_clipped_items
+        raw_dir = ROOT_DIR / "raw"
+        clipped = scan_clipped_items(raw_dir)
+        print(f"[ohmyfeed] Found {len(clipped)} un-ingested clipped items")
+        for item in clipped:
+            print(f"  - {item.get('title', 'Untitled')} ({item.get('url', 'no url')})")
+    else:
+        print("Usage: ohmyfeed kb {compile|ingest|rebuild-index}")
 
 
 if __name__ == "__main__":
