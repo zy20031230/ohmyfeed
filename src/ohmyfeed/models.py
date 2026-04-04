@@ -17,6 +17,8 @@ class SourceType(Enum):
     SOCIAL = "social"
     WEB = "web"
     ARXIV = "arxiv"
+    FOLLOW_BUILDERS = "follow-builders"
+    CLIPPED = "clipped"
 
 
 @dataclass
