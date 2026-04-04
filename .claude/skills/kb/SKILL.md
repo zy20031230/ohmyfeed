@@ -45,51 +45,95 @@ url: "https://..."
 primary_topic: topic-slug        # determines physical directory
 topics: ["[[topic1]]", "[[topic2]]"]
 tags: [keyword1, keyword2]       # flat, for grep
-raw: "[[raw/YYYY-MM-DD/filename]]"
+raw: "[[raw/YYYY-MM-DD/filename]]"       # or raw/topic-dir/filename
 ---
 ```
 
 **File naming:** Use short title slugs (3-5 keywords, lowercase, hyphenated).
 Example: `self-preservation-bias-llm.md` not `arxiv-2604.02174.md`.
 
+**One raw file → multiple kb items:** When a raw file is a curated list (e.g., a survey with 50 papers), you may create multiple kb items from it. Each item links back to the same raw file.
+
+## raw/ Directory Types
+
+raw/ supports three types of subdirectories:
+
+```
+raw/
+├── 2026-04-04/         # Date-based: auto-fetched by /fetch
+├── 2026-04-03/         # Date-based: auto-fetched by /fetch
+├── safety_agent/       # Topic-based: manual research collections
+├── Clippings/          # Web Clipper inbox
+└── clipped/            # Web Clipper inbox (alternative)
+```
+
+**Raw files may be messy** — not all have frontmatter, some are partial, some are just link lists. You need to handle this gracefully: skip files that aren't useful, extract what you can from well-structured ones.
+
+## Compile State Tracking
+
+After compiling a raw file into kb/, mark it in the raw file's frontmatter:
+
+```yaml
+# Compiled successfully — item created in kb:
+compiled: true
+compiled_to: "[[self-preservation-bias-llm]]"
+
+# Reviewed but deliberately skipped (not interesting enough, duplicate, etc.):
+compiled: skipped
+```
+
+- **Files with `compiled: true`** → skip on next compile
+- **Files with `compiled: skipped`** → skip on next compile
+- **Files without `compiled` field** → candidate for compilation
+- **Files without frontmatter at all** → read content, decide if it's worth creating frontmatter + compiling, or skip
+
 ## Available Commands
 
-### `/kb compile` — Compile today's raw content into the knowledge base
+### `/kb compile [path]` — Compile raw content into the knowledge base
 
-1. Scan what's available:
-   ```bash
-   uv run ohmyfeed kb compile --date YYYY-MM-DD
-   ```
+**Usage:**
+- `/kb compile` — compile all uncompiled files across all raw/ subdirectories
+- `/kb compile raw/safety_agent` — compile only from a specific directory
+- `/kb compile raw/2026-04-04` — compile only from a specific date
 
-2. Read ALL raw files from `raw/YYYY-MM-DD/` (including summary-*.md files).
+**Steps:**
 
-3. Read user profile from `profiles/` and interests from `feeds.yaml`.
+1. **Scan target directory**: List all .md files in the target path. Skip files that already have `compiled: true` or `compiled: skipped` in frontmatter.
 
-4. **Filter**: Decide which items are worth saving based on user interests.
+2. **Read uncompiled files**: Read each candidate file. For files without frontmatter, read the content and assess whether it contains useful knowledge.
+
+3. **Read context**: Read user profile from `profiles/` and interests from `feeds.yaml`.
+
+4. **Filter**: Decide which items are worth saving based on user interests and content quality. For messy files (e.g., link lists, partial notes), extract the valuable parts rather than skipping entirely.
 
 5. **Create item files**: For each selected item, directly write the markdown file:
    - Determine `kind` (paper/article/news), `primary_topic`, and `slug`
    - Write to `kb/wiki/items/<kind>/<primary_topic>/<slug>.md`
    - Use the frontmatter contract above
    - Body: concise summary in Chinese, key findings, `## Related` section with `[[wikilinks]]`
+   - For topic-based raw dirs (e.g., `raw/safety_agent/`), one raw file may produce MULTIPLE kb items if it contains a list of papers/resources
 
-6. **Update topic files**: For each topic with new items, read `kb/wiki/topics/<topic>.md` and append new item links. Create the topic file if it doesn't exist.
+6. **Mark raw files**: After compilation, add to each processed raw file's frontmatter:
+   - `compiled: true` + `compiled_to: "[[slug]]"` for files that produced kb items
+   - `compiled: skipped` for files deliberately skipped
+   - If a raw file has no frontmatter, add a minimal frontmatter block:
+     ```yaml
+     ---
+     compiled: true
+     compiled_to: "[[slug1]], [[slug2]]"
+     ---
+     ```
 
-7. **Update source files**: Same pattern — read, append, create if needed.
+7. **Update topic files**: For each topic with new items, read `kb/wiki/topics/<topic>.md` and append new item links. Create the topic file if it doesn't exist.
 
-8. **Update indexes** (all three levels):
+8. **Update source files**: Same pattern — read, append, create if needed.
+
+9. **Update indexes** (all three levels):
    - Append rows to `kb/wiki/_index.md` table
    - Append items to `kb/wiki/items/<kind>/_index.md` under the right topic heading
    - Update stats in `kb/_index.md`
 
-9. **Mark clipped items as ingested**:
-   ```bash
-   uv run python -c "
-   from ohmyfeed.kb.ingest import mark_as_ingested
-   from pathlib import Path
-   mark_as_ingested(Path('raw/clipped/FILENAME.md'))
-   "
-   ```
+10. **Report**: Print a summary of what was compiled, what was skipped, and what's new in kb/.
 
 ### `/kb digest` — Generate today's daily digest
 
