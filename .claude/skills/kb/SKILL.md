@@ -197,8 +197,6 @@ tags: [report, <topic>]
 
 # <Topic Display Name> — 深度研究报告
 
-> 基于 kb/ 中 N 个条目 + M 个跨领域关联自动生成
-
 ## 1. 问题定义
 这个领域在解决什么根本问题？为什么重要？
 
@@ -218,14 +216,8 @@ tags: [report, <topic>]
 什么没被解决？什么被忽略了？哪些假设可能有问题？
 （这是报告最有价值的部分——需要真正的分析，不只是列清单）
 
-## 7. 争议与张力
-观点对立、方法论分歧、社区辩论
-
-## 8. 跨领域连接
+## 7. 跨领域连接
 与 kb 中其他 topic 的关联洞察（通过 wikilinks 发现）
-
-## 9. 对你的启示
-基于用户 profile 和研究兴趣，哪些方向值得深入？哪些是低垂果实？
 
 ## Sources
 - [[item1]] — 贡献了什么
@@ -265,14 +257,41 @@ After a discussion about kb/ content, this command does three things **with user
 2. If needed: `grep -r "<query>" kb/wiki/items/` (deep search in body text)
 3. Present results with wikilinks to matching items and topics
 
-### `/kb lint` — Health check
+### `/kb lint` — Health check and auto-fix
 
-1. Scan `kb/wiki/items/` for orphaned items (not listed in any topic page)
-2. Scan `kb/wiki/topics/` for stale topics (no items in last 30 days)
-3. Check `kb/wiki/_index.md` table matches actual files on disk
-4. Check for broken `[[wikilinks]]`
-5. Check `kb/notes/ideas/_index.md` for stale open ideas (>30 days old)
-6. Report findings and suggest fixes
+**Check phase** — scan for issues:
+
+1. **Orphaned items**: items not listed in any topic page
+2. **Stale topics**: topics with no items in last 30 days
+3. **Index drift**: `wiki/_index.md` table vs actual files on disk
+4. **Broken wikilinks**: `[[slug]]` pointing to nonexistent files
+5. **Stale ideas**: open ideas older than 30 days in `notes/ideas/_index.md`
+6. **Topic count mismatch**: `item_count` in frontmatter doesn't match actual links
+
+**Report** — print a summary table:
+```
+✅ Passed: index table matches disk (19/19)
+✅ Passed: wikilinks valid (18/18)
+⚠️  Orphan: report-agentic-safety not in any topic page
+⚠️  Missing cross-link: ai-safety ↔ agentic-safety
+```
+
+**Fix phase** — after reporting, ask user "是否自动修复？" then:
+
+| Issue | Auto-fix |
+|-------|----------|
+| Orphaned item | Add to its `primary_topic` topic page |
+| Index drift — item on disk but not in table | Append row to `wiki/_index.md` |
+| Index drift — row in table but file missing | Remove the row |
+| Broken wikilink | Report which file contains it; suggest removal or correction |
+| Topic count mismatch | Update `item_count` in frontmatter |
+| Missing cross-topic link | Add `[[topic]]` to Related Topics section |
+
+Commit fixes:
+```bash
+git add kb/
+git commit -m "kb lint: auto-fix N issues"
+```
 
 ## Real-Time Write-Back During Conversations
 
