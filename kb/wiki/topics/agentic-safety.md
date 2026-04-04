@@ -2,7 +2,7 @@
 topic: Agentic Safety
 created: 2026-04-04
 updated: 2026-04-04
-item_count: 6
+item_count: 7
 ---
 
 # Agentic Safety
@@ -23,6 +23,10 @@ AI Agent 系统的安全性——工具调用安全、prompt injection、运行�
 ## 研究方向
 
 - [[neutral-intent-agent-safety|Neutral-Intent Agent Safety]] — 中立意图下的安全行为选择（原创方向）
+
+## 报告
+
+- [[report-agentic-safety|深度研究报告]] — 问题定义、领域地图、Gap 分析、跨领域连接
 
 ## Related Topics
 
