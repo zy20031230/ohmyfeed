@@ -7,6 +7,7 @@
 ## agents
 - [[proceedrl-process-critic|ProCeedRL: Process Critic with Exploratory Demonstration RL for LLM Agentic Reasoning]] (2026-04-04)
 - [[memory-forgetting-agents|Novel Memory Forgetting Techniques for Autonomous AI Agents]] (2026-04-04)
+- [[meta-harness-automated-harness-engineering|Meta-Harness: 自动优化模型 Harness]] (Stanford/MIT, 2026-03)
 
 ## llm
 - [[reasoning-trace-inversion|Answering the Wrong Question: Reasoning Trace Inversion for Abstention in LLMs]] (2026-04-04)

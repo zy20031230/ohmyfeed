@@ -4,6 +4,8 @@ url: "https://arxiv.org/abs/2603.28052"
 source_type: clipped
 fetched_at: 2026-04-04T23:00:00+08:00
 note: "User-requested deep summary of Stanford/MIT paper on automated harness engineering"
+compiled: true
+compiled_to: "[[meta-harness-automated-harness-engineering]]"
 ---
 
 # Meta-Harness: End-to-End Optimization of Model Harnesses
