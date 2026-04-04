@@ -173,6 +173,92 @@ git commit -m "digest: YYYY-MM-DD daily feed"
    ```
 4. Save the file.
 
+### `/kb report <topic>` — Generate a deep research report
+
+Traverse the knowledge base via wikilinks to build a comprehensive, insightful report on a topic. The report is written to `kb/wiki/items/articles/<topic>/report-<topic>.md` and also printed to terminal.
+
+**Steps:**
+
+1. **Gather material**: Read the topic page at `kb/wiki/topics/<topic>.md`. Follow every `[[wikilink]]` to read all related items. For each item, also follow its `## Related` links to discover second-degree connections. Read raw files too (via `raw:` links) if more detail is needed.
+
+2. **Cross-topic discovery**: Check other topic pages for items that also tag this topic. Search `grep "<topic>" kb/wiki/_index.md` to find anything the topic page might have missed.
+
+3. **Analyze and synthesize** into this structure:
+
+```markdown
+---
+title: "Research Report: <Topic Display Name>"
+date: YYYY-MM-DD
+kind: article
+primary_topic: <topic>
+topics: ["[[<topic>]]"]
+tags: [report, <topic>]
+---
+
+# <Topic Display Name> — 深度研究报告
+
+> 基于 kb/ 中 N 个条目 + M 个跨领域关联自动生成
+
+## 1. 问题定义
+这个领域在解决什么根本问题？为什么重要？
+
+## 2. 领域地图
+子方向有哪些？如何关联？（可以用列表或简图）
+
+## 3. 主流做法
+当前的技术路线、代表方法、关键工具
+
+## 4. 里程碑工作
+哪些论文/项目定义了这个领域？（带 [[wikilinks]]）
+
+## 5. 最新进展
+近期突破、趋势转向（带日期）
+
+## 6. 开放问题与 Gap
+什么没被解决？什么被忽略了？哪些假设可能有问题？
+（这是报告最有价值的部分——需要真正的分析，不只是列清单）
+
+## 7. 争议与张力
+观点对立、方法论分歧、社区辩论
+
+## 8. 跨领域连接
+与 kb 中其他 topic 的关联洞察（通过 wikilinks 发现）
+
+## 9. 对你的启示
+基于用户 profile 和研究兴趣，哪些方向值得深入？哪些是低垂果实？
+
+## Sources
+- [[item1]] — 贡献了什么
+- [[item2]] — 贡献了什么
+```
+
+4. **Write the report** to `kb/wiki/items/articles/<topic>/report-<topic>.md`
+
+5. **Update indexes**: Add the report to wiki/_index.md table and articles/_index.md
+
+6. **Ask the user**: "报告已生成。要不要我把发现的 idea 记录到 notes/ideas/？"
+
+### `/kb summary` — Archive conversation and refine knowledge
+
+After a discussion about kb/ content, this command does three things **with user confirmation**:
+
+1. **Ask: 归档 idea？** — Review the conversation for ideas, insights, and questions. Present them as a list and ask: "以下 idea 是否归档到 notes/ideas/？"
+   - If yes → append each to `kb/notes/ideas/_index.md`
+   - If an idea deserves expansion → create `notes/ideas/<slug>.md`
+
+2. **Ask: 归档到 raw？** — "是否将本次讨论完整归档到 raw/？"
+   - If yes → write `raw/YYYY-MM-DD/discussion-<topic>.md` with full discussion notes
+   - Use the /summary skill format (frontmatter + structured body)
+
+3. **Ask: 提炼到 kb？** — "是否将核心内容提炼到 kb/wiki/？"
+   - If yes → for each substantive insight:
+     - If it's commentary on an existing item → append `## User Commentary`
+     - If it's new knowledge → create or update a wiki item
+     - If it updates understanding of a topic → edit the topic page
+   - Update indexes after any changes
+
+**Always ask before each step** — the user controls what gets saved where. Print a preview of what would be written before confirming.
+
 ### `/kb search <query>` — Search the knowledge base
 
 1. First try: `grep "<query>" kb/wiki/_index.md` (fast, searches the lookup table)
