@@ -8,6 +8,9 @@ sources:
   - url: https://x.com/karpathy
     note: "Andrej Karpathy 的推文动态，AI/LLM/教育相关内容"
 
+  - url: https://www.interconnects.ai/archive
+    note: "Nathan Lambert 的 AI/RLHF/模型对齐博客，每次出现时汇报所有新文章"
+
 interests:
   - "AI / LLM / Agent"
   - "创业与产品设计"
