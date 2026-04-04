@@ -2,7 +2,7 @@
 
 Personal intelligent feed aggregation powered by Claude Code.
 
-给任何 URL，自动抓取、AI 总结、生成每日信息摘要。
+给任何 URL，自动抓取、AI 总结、生成每日信息摘要。集成 follow-builders AI builder 追踪和 Obsidian Web Clipper 手动裁剪。
 
 ## Quick Start
 
@@ -12,38 +12,62 @@ Personal intelligent feed aggregation powered by Claude Code.
    uv run playwright install chromium
    ```
 
-2. Configure your sources in `feeds.yaml`
-
-3. Set up your profile in `profiles/`
-
-4. Run:
+2. Initialize submodules (for follow-builders):
    ```bash
-   # Via Claude Code skill
-   /feed
-
-   # Via CLI
-   uv run ohmyfeed fetch
-
-   # Browse results
-   open output/index.html
-   # or
-   uv run ohmyfeed serve
+   git submodule update --init
+   cd vendor/follow-builders/scripts && npm install
    ```
 
-## How It Works
+3. Configure your sources in `feeds.yaml`
 
-1. **Fetch** — Python + Playwright grabs content from any URL (RSS, web pages, social media)
-2. **Analyze** — Claude Code reads fetched data + your profile, generates smart digest
-3. **Output** — Markdown daily report + HTML viewer with images and source links
+4. Set up your profile in `profiles/`
+
+5. Run:
+   ```bash
+   # Via Claude Code skill (full pipeline)
+   /feed
+
+   # Or step by step:
+   /fetch           # collect from all sources
+   /kb compile      # compile into knowledge base
+   /kb digest       # generate daily digest
+   ```
+
+## Architecture
+
+```
+Layer 1: Fetch (/fetch)          Layer 2: KB (/kb)
+┌─────────────────────┐         ┌─────────────────────┐
+│ fetchers/browser.py  │         │ kb/compiler.py       │
+│ fetchers/rss.py      │→ raw/ →│ kb/ingest.py         │→ kb/ + daily/
+│ fetchers/arxiv.py    │   ↑    │                      │
+│ fetchers/follow_builders.py│   └─────────────────────┘
+└─────────────────────┘   │
+                          │
+               Web Clipper → raw/clipped/
+
+/feed = /fetch → /kb compile → /kb digest
+```
 
 ## Project Structure
 
 - `feeds.yaml` — Your information sources (URL + note)
 - `profiles/` — Your user profile (Markdown files)
 - `prompts/` — Claude analysis prompt templates
-- `output/` — Generated digests (Markdown + HTML)
-- `src/ohmyfeed/` — Python fetch engine
-- `skill/feed.md` — Claude Code skill definition
+- `raw/` — Raw fetched content (auto + manual clip)
+- `kb/` — Obsidian-compatible knowledge base (LLM-maintained)
+- `daily/` — Generated daily digests
+- `vendor/follow-builders/` — AI builder feed (git submodule)
+- `src/ohmyfeed/` — Python engine
+  - `fetchers/` — Source-specific fetchers
+  - `kb/` — Knowledge base compiler and ingest
+
+## Data Sources
+
+- **Any URL** — add to `feeds.yaml`, fetched via Playwright/RSS
+- **arxiv** — papers.cool listings + arxiv API
+- **follow-builders** — 25 AI builders on X, 6 podcasts, 2 blogs
+- **Web Clipper** — manual clips saved to `raw/clipped/`
 
 ## Automation
 
