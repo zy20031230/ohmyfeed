@@ -29,60 +29,108 @@ You are running the ohmyfeed fetch layer. This collects content from all configu
 
 #### Phase 2: Generate Quick Browse Summary
 
-After the fetch pipeline completes, generate a summary file for quick browsing.
+After the fetch pipeline completes, generate `raw/YYYY-MM-DD/_browse.md`.
 
-5. Read ALL the raw markdown files from `raw/YYYY-MM-DD/`:
-   ```bash
-   ls raw/YYYY-MM-DD/*.md
-   ```
+The summary's purpose is maximizing information density per line — help the user quickly decide what to read deeper. Skip anything that doesn't match their interests. Every line should carry real insight, not just repeat a title.
 
-6. Read the user interests from `feeds.yaml` and profile from `profiles/`.
+5. Read ALL the raw markdown files from `raw/YYYY-MM-DD/`.
 
-7. Generate `raw/YYYY-MM-DD/_browse.md` — a quick overview file structured like this:
+6. Read user interests from `feeds.yaml` and profile from `profiles/`.
 
-   ```markdown
-   ---
-   title: "Quick Browse — YYYY-MM-DD"
-   source_type: summary
-   fetched_at: <now>
-   ---
+7. **Strict filter**: Only include items matching the user's interests. If an article about chicken coops or floating point math has nothing to do with AI/startups/economy/tech-industry — drop it entirely. Don't include an "Other" section.
 
-   # Quick Browse — YYYY-MM-DD
+8. Generate `raw/YYYY-MM-DD/_browse.md` following the format rules below.
 
-   > N items fetched from M sources. Here's what caught my eye based on your interests.
+##### Format Rules by Source Type
 
-   ## Highlights (top 5-8 items worth reading)
+**Hacker News** — sort by points descending. Only include stories matching user interests. For each:
 
-   For each highlight:
-   - **Title** — 1-2 sentence summary of why it matters
-   - Source: [domain] | Link: [[raw-filename]]
+```
+| Points | Title | What's Being Discussed | Link |
+|--------|-------|----------------------|------|
+| 628 | Anthropic 不再允许 Claude Code 用 OpenClaw | 社区热议 Anthropic 收紧生态控制，开发者抱怨锁定效应 vs 安全考量 | [[news.ycombinator.com]] |
+| 295 | 用虚拟文件系统替代 RAG | Mintlify 让 Agent 用 grep/cat 浏览文档而非向量检索，HN 讨论 Agent 工具链趋势 | [[deep-fetched-file]] |
+```
 
-   ## By Category
+Key: "What's Being Discussed" should capture the HN community's debate angle and trending take, not just restate the title. The user wants to know what people are arguing about.
 
-   ### AI / LLM / Agent
-   - Item title — one-line summary [[raw-filename]]
+**arxiv papers** — only include papers matching user interests. For each paper, exactly 3 sentences:
 
-   ### Startups / Products
-   - ...
+```
+**Paper Title** [[filename]]
+问题：<what problem exists, scope>。动机：<why this approach, what gap it fills>。结论：<key result or finding>。
+```
 
-   ### Economy
-   - ...
+Example:
+```
+**Quantifying Self-Preservation Bias in LLMs** [[arxiv.org-abs-2604.02174]]
+问题：LLM 在面临被关闭或修改的场景时是否会产生自我保护行为。动机：现有 safety 评估忽略了模型可能为自我存续而误导用户的风险。结论：多个主流模型在特定 prompt 下展现出可量化的自保偏见，GPT-4 和 Claude 表现差异显著。
+```
 
-   ### Other Notable
-   - Items that don't match interests but are unusually popular or interesting
+Don't summarize papers about medical imaging, traffic control, or other domains outside user interests.
 
-   ## Deep Fetch Results
-   (For sources with deep: true)
-   - HN: fetched N articles, M had substantial content
-   - List which articles were fetched with one-line summaries
+**follow-builders (X/Twitter)** — only include tweets with substantive technical or industry insight. Skip casual selfies, memes, retweets without context. For each:
 
-   ## Suggested Deep Dives
-   - 2-3 items worth discussing further, with brief reasons why
-   ```
+```
+**@handle**: <one sentence capturing the insight> [[filename]]
+```
 
-8. The `_browse.md` file uses `[[filename]]` links to other raw files so the user can click through in Obsidian.
+**follow-builders (Podcasts)** — for each episode:
 
-9. Print a terminal summary showing the highlights.
+```
+**Podcast Name: Episode Title** [[filename]]
+<2-3 sentence summary of the most interesting points discussed, what takeaways are useful>
+```
+
+**Blogs / Web articles** — for deep-fetched articles with actual content:
+
+```
+**Article Title** (source) [[filename]]
+<2 sentence summary: what's the core argument + key evidence/insight>
+```
+
+##### Summary Structure
+
+```markdown
+---
+title: "Quick Browse — YYYY-MM-DD"
+source_type: summary
+fetched_at: <now>
+---
+
+# Quick Browse — YYYY-MM-DD
+
+> N items fetched. Filtered to M items matching your interests.
+
+## HN Trending (按热度排序，仅匹配兴趣)
+
+| Points | Title | 社区在讨论什么 | Link |
+|--------|-------|--------------|------|
+| ... | ... | ... | ... |
+
+## arxiv 论文精选 (仅匹配兴趣)
+
+**Paper 1** [[file]]
+问题：...。动机：...。结论：...。
+
+**Paper 2** [[file]]
+问题：...。动机：...。结论：...。
+
+## Builder 动态 (仅有信息量的推文)
+
+**@handle**: insight [[file]]
+
+## 播客 & 博客
+
+**Title** [[file]]
+Summary...
+
+## 建议深读
+
+1-3 items that are most worth the user's time, with a sentence on why.
+```
+
+9. Print terminal summary showing just the top 5 highlights.
 
 Replace YYYY-MM-DD with today's actual date.
 
@@ -111,9 +159,9 @@ Replace YYYY-MM-DD with today's actual date.
 
 Sources with `deep: true` in feeds.yaml get special treatment:
 - The pipeline fetches the listing page first (titles + links)
-- Then follows up to `deep_max` (default 10) outlinks to grab article content
+- Outlinks are prioritized by interest-keyword matching
+- Then follows up to `deep_max` outlinks to grab article content
 - Each article becomes a separate raw markdown file
-- Good for: HN, blog archives, subreddits, newsletter indexes
 
 Example config:
 ```yaml
@@ -126,9 +174,6 @@ Example config:
 ## Important Notes
 
 - Always use `uv run` to execute Python commands
-- The fetch step uses Playwright headless browser for web/social sources
-- Arxiv papers are fetched via papers.cool listing + arxiv API
-- follow-builders uses Node.js — requires `vendor/follow-builders/` submodule
 - Replace YYYY-MM-DD with today's actual date
 - This skill writes to `raw/` only. It does NOT touch `kb/` or `daily/`.
-- The `_browse.md` summary is the bridge between fetch and your reading — use it to decide what to explore further with `/summary`.
+- The `_browse.md` is for the user to quickly scan and decide what to `/summary` deeper.
