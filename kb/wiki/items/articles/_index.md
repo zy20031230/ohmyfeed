@@ -16,3 +16,4 @@
 - [[agentic-safety-milestones-2023-2026|里程碑：2023-2026 四阶段]] (2026-03-11)
 - [[agentic-safety-recent-90-days|近 90 天论文]] (2026-03-11)
 - [[neutral-intent-agent-safety|Neutral-Intent Agent Safety]] (2026-03-12)
+- [[report-agentic-safety|深度研究报告]] (2026-04-04)

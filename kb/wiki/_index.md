@@ -1,6 +1,6 @@
 ---
 updated: 2026-04-04
-item_count: 18
+item_count: 19
 ---
 
 # Wiki Index
@@ -27,3 +27,4 @@ item_count: 18
 | agentic-safety-milestones-2023-2026 | Agentic Safety 里程碑：2023-2026 四阶段 | 2026-03-11 | article | agentic-safety | agentic-safety,milestones,history |
 | agentic-safety-recent-90-days | Agentic Safety 近 90 天论文 | 2026-03-11 | article | agentic-safety | agentic-safety,recent,tool-call-safety,trajectory |
 | neutral-intent-agent-safety | Neutral-Intent Agent Safety：中立意图下的安全 | 2026-03-12 | article | agentic-safety | agentic-safety,neutral-intent,underspecified,research-direction |
+| report-agentic-safety | Agentic Safety 深度研究报告 | 2026-04-04 | article | agentic-safety | report,agentic-safety,survey,gap-analysis |
