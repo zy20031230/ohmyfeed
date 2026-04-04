@@ -61,6 +61,78 @@ def _is_worth_following(url: str, source_url: str) -> bool:
     return True
 
 
+# Keywords extracted from common interest categories for quick matching
+_INTEREST_KEYWORDS = {
+    "ai", "llm", "gpt", "claude", "anthropic", "openai", "agent", "alignment",
+    "safety", "rlhf", "transformer", "model", "neural", "ml", "machine learning",
+    "deep learning", "rag", "embedding", "fine-tune", "finetuning", "reasoning",
+    "startup", "yc", "y combinator", "founder", "fundraise", "seed", "series",
+    "product", "saas", "launch", "pivot", "venture", "vc",
+    "economy", "gdp", "inflation", "market", "trade", "tariff", "gold",
+    "treasury", "fed", "interest rate", "recession",
+}
+
+
+def _prioritize_by_interest(
+    urls: list[str], listing_text: str, note: str
+) -> list[str]:
+    """Reorder URLs so those near interest-related text come first.
+
+    Strategy: for each URL, find its domain in the listing text and check
+    if nearby text (within ~200 chars) contains interest keywords from the
+    note or the global keyword set. URLs with matches get priority.
+    """
+    # Build keyword set from note + global keywords
+    note_lower = note.lower()
+    keywords = set(_INTEREST_KEYWORDS)
+    # Add words from the note itself
+    for word in note_lower.replace(",", " ").replace("、", " ").split():
+        if len(word) >= 2:
+            keywords.add(word)
+
+    text_lower = listing_text.lower()
+
+    scored: list[tuple[int, str]] = []
+    for url in urls:
+        # Find URL domain in listing text to locate context
+        parsed = urlparse(url)
+        domain = (parsed.hostname or "").removeprefix("www.")
+        # Also try the path for more specific matching
+        path_hint = parsed.path.strip("/").split("/")[-1] if parsed.path else ""
+
+        score = 0
+        # Search for domain mention in listing text
+        pos = text_lower.find(domain)
+        if pos == -1 and path_hint:
+            pos = text_lower.find(path_hint.lower())
+
+        if pos >= 0:
+            # Check surrounding context (200 chars before and after)
+            context = text_lower[max(0, pos - 200) : pos + 200]
+            for kw in keywords:
+                if kw in context:
+                    score += 1
+
+        # Also check URL itself for keywords
+        url_lower = url.lower()
+        for kw in keywords:
+            if kw in url_lower:
+                score += 2  # URL match is strong signal
+
+        scored.append((score, url))
+
+    # Sort by score descending, preserving original order for ties
+    scored.sort(key=lambda x: -x[0])
+
+    prioritized = [url for _, url in scored]
+    if prioritized != urls:
+        # Log what changed
+        top_domains = [urlparse(u).hostname for u in prioritized[:5]]
+        print(f"  [deep] Interest-prioritized top 5: {top_domains}")
+
+    return prioritized
+
+
 async def deep_fetch_page(
     source: FeedSource,
     source_type: SourceType,
@@ -110,11 +182,17 @@ async def deep_fetch_page(
                 outlinks=outlinks[:30],
             )
 
-            # Step 2: Filter outlinks worth following
+            # Step 2: Filter and prioritize outlinks
             article_urls = [u for u in outlinks if _is_worth_following(u, source.url)]
+
+            # Prioritize links that appear near interest-related text
+            # by matching the listing page content around each link
+            article_urls = _prioritize_by_interest(
+                article_urls, inner_text, source.note
+            )
             article_urls = article_urls[: source.deep_max]
 
-            print(f"  [deep] Found {len(outlinks)} outlinks, following {len(article_urls)} articles")
+            print(f"  [deep] Found {len(outlinks)} outlinks, following {len(article_urls)} articles (interest-prioritized)")
 
             # Step 3: Fetch each article
             items = [listing_item]
