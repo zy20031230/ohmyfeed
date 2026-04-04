@@ -15,7 +15,7 @@ async def take_screenshot(page: Page, assets_dir: Path, url: str) -> str:
     slug = _url_to_slug(url)
     filename = f"{slug}-screenshot.png"
     filepath = assets_dir / filename
-    await page.screenshot(path=str(filepath), full_page=False)
+    await page.screenshot(path=str(filepath), full_page=False, timeout=10000)
     return filename
 
 

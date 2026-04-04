@@ -44,10 +44,20 @@ def run_fetch_pipeline(
     result.save_json(json_dir / "items.json")
 
     # Save each item as Markdown to raw/ vault directory
+    # Group items by source to detect multi-item sources
     raw_vault_dir = Path("raw") / date_str
     raw_vault_dir.mkdir(parents=True, exist_ok=True)
+    source_item_counts: dict[str, int] = {}
     for item in all_items:
-        md_path = raw_vault_dir / f"{item.source_slug}.md"
+        source_item_counts[item.source_slug] = source_item_counts.get(item.source_slug, 0) + 1
+
+    for item in all_items:
+        if source_item_counts[item.source_slug] > 1:
+            # Multi-item source (e.g. arxiv): use item's own URL as slug
+            md_path = raw_vault_dir / f"{item.item_slug}.md"
+        else:
+            # Single-item source: use source slug
+            md_path = raw_vault_dir / f"{item.source_slug}.md"
         md_path.write_text(item.to_markdown(), encoding="utf-8")
         print(f"  → Saved raw: {md_path}")
 

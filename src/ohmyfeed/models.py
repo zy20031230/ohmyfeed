@@ -80,6 +80,15 @@ class FetchedItem:
         slug = f"{domain}" + (f"-{path}" if path else "")
         return re.sub(r"[^a-zA-Z0-9._-]", "-", slug)
 
+    @property
+    def item_slug(self) -> str:
+        """Generate a filesystem-safe slug from the item's own URL."""
+        parsed = urlparse(self.url)
+        domain = (parsed.hostname or "unknown").removeprefix("www.")
+        path = parsed.path.strip("/").replace("/", "-")
+        slug = f"{domain}" + (f"-{path}" if path else "")
+        return re.sub(r"[^a-zA-Z0-9._-]", "-", slug)
+
     def to_markdown(self) -> str:
         """Serialize this item as a Markdown file with YAML frontmatter."""
         lines = [

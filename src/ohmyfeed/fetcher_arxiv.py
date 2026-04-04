@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from typing import Optional
@@ -22,11 +24,17 @@ def is_papers_cool_url(url: str) -> bool:
     return (parsed.hostname or "").endswith("papers.cool") and "/arxiv/" in parsed.path
 
 
-def _fetch_html(url: str, timeout: int = 30) -> str:
-    """Fetch HTML from URL using urllib (respects env proxy)."""
-    req = Request(url, headers={"User-Agent": "Mozilla/5.0 ohmyfeed/1.0"})
-    with urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+def _fetch_url(url: str, timeout: int = 30) -> str:
+    """Fetch URL content using curl (reliable proxy support via env vars)."""
+    result = subprocess.run(
+        ["curl", "-s", "--max-time", str(timeout), url],
+        capture_output=True,
+        text=True,
+        timeout=timeout + 5,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(f"curl failed ({result.returncode}): {result.stderr[:200]}")
+    return result.stdout
 
 
 def extract_paper_ids(html: str) -> list[str]:
@@ -43,10 +51,7 @@ def fetch_arxiv_metadata(paper_ids: list[str]) -> list[dict]:
         id_list = ",".join(batch)
         api_url = f"{ARXIV_API}?id_list={id_list}&max_results={len(batch)}"
 
-        req = Request(api_url, headers={"User-Agent": "ohmyfeed/1.0"})
-        with urlopen(req, timeout=30) as resp:
-            xml_data = resp.read().decode("utf-8")
-
+        xml_data = _fetch_url(api_url, timeout=30)
         results.extend(_parse_atom_feed(xml_data))
 
     return results
@@ -119,7 +124,7 @@ def fetch_papers_cool(
     Returns one FetchedItem per paper, with full metadata in content.
     """
     print(f"  → Fetching paper list from {source.url}")
-    html = _fetch_html(source.url)
+    html = _fetch_url(source.url)
     paper_ids = extract_paper_ids(html)
 
     if not paper_ids:

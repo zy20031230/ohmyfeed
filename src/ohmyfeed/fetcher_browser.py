@@ -50,17 +50,23 @@ async def fetch_page(
             outlinks = extract_outlinks(html, base_url=source.url)
             image_urls = extract_image_urls(html, base_url=source.url)
 
-            # Take screenshot if assets_dir provided
+            # Take screenshot if assets_dir provided (non-fatal on failure)
             screenshot_path = None
             if assets_dir:
-                screenshot_path = await take_screenshot(page, assets_dir, source.url)
+                try:
+                    screenshot_path = await take_screenshot(page, assets_dir, source.url)
+                except Exception as e:
+                    print(f"  [warn] Screenshot failed for {source.url}: {e}")
 
-            # Download key images
+            # Download key images (non-fatal on failure)
             downloaded_images = []
             if assets_dir and image_urls:
-                downloaded_images = await download_images(
-                    page, image_urls[:5], assets_dir  # limit to 5 images
-                )
+                try:
+                    downloaded_images = await download_images(
+                        page, image_urls[:5], assets_dir  # limit to 5 images
+                    )
+                except Exception as e:
+                    print(f"  [warn] Image download failed: {e}")
 
             item = FetchedItem(
                 url=source.url,
