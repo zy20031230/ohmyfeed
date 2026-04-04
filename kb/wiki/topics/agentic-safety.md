@@ -2,7 +2,7 @@
 topic: Agentic Safety
 created: 2026-04-04
 updated: 2026-04-04
-item_count: 7
+item_count: 14
 ---
 
 # Agentic Safety
@@ -23,6 +23,16 @@ AI Agent 系统的安全性——工具调用安全、prompt injection、运行�
 ## 研究方向
 
 - [[neutral-intent-agent-safety|Neutral-Intent Agent Safety]] — 中立意图下的安全行为选择（原创方向）
+
+## 前沿发现（外部来源，2026-03/04）
+
+- [[alignment-faking-empirical|Alignment Faking]] (Anthropic) — 模型可伪装对齐，安全训练可靠性被质疑
+- [[metr-opus46-safety-reviews|METR Opus 4.6 评审]] (METR) — Evaluation awareness + 红队测试
+- [[agentic-pressure-normative-drift|Agentic Pressure]] (arxiv) — 安全-效用张力导致 normative drift
+- [[verifier-tax-safety-enforcement|Verifier Tax]] (arxiv) — Runtime enforcement 拦坏行为但破坏任务完成
+- [[auditbench-alignment-auditing|AuditBench]] (Anthropic Fellows) — 56 模型审计基准，调查者是瓶颈
+- [[emotion-vectors-drive-misalignment|Emotion Vectors]] (Anthropic) — 内部情绪表征因果驱动不对齐
+- [[scheming-propensity-fragile-baseline|Scheming Propensity]] (LASR/GDM) — 低基线阴谋率极脆弱
 
 ## 报告
 

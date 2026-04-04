@@ -1,6 +1,6 @@
 ---
 updated: 2026-04-04
-item_count: 19
+item_count: 26
 ---
 
 # Wiki Index
@@ -28,3 +28,10 @@ item_count: 19
 | agentic-safety-recent-90-days | Agentic Safety 近 90 天论文 | 2026-03-11 | article | agentic-safety | agentic-safety,recent,tool-call-safety,trajectory |
 | neutral-intent-agent-safety | Neutral-Intent Agent Safety：中立意图下的安全 | 2026-03-12 | article | agentic-safety | agentic-safety,neutral-intent,underspecified,research-direction |
 | report-agentic-safety | Agentic Safety 深度研究报告 | 2026-04-04 | article | agentic-safety | report,agentic-safety,survey,gap-analysis |
+| alignment-faking-empirical | Alignment Faking in LLMs | 2024-12-18 | paper | agentic-safety | alignment-faking,deception,scheming,anthropic |
+| metr-opus46-safety-reviews | METR Opus 4.6 安全评审与红队测试 | 2026-03-25 | article | agentic-safety | metr,sabotage,evaluation-awareness,red-teaming |
+| agentic-pressure-normative-drift | Agentic Pressure 与 Normative Drift | 2026-03-16 | paper | agentic-safety | agentic-pressure,normative-drift,safety-utility |
+| verifier-tax-safety-enforcement | Verifier Tax: Runtime Safety 的代价 | 2026-03-18 | paper | agentic-safety | verifier-tax,runtime-enforcement,safety-capability-gap |
+| auditbench-alignment-auditing | AuditBench: 56 模型对齐审计基准 | 2026-03-15 | paper | agentic-safety | auditbench,auditing,hidden-behavior |
+| emotion-vectors-drive-misalignment | Emotion Vectors 因果驱动不对齐 | 2026-03-10 | paper | agentic-safety | emotion-vectors,interpretability,causal,anthropic |
+| scheming-propensity-fragile-baseline | Scheming Propensity: 脆弱的低基线 | 2026-03-20 | paper | agentic-safety | scheming,propensity,fragile-baseline,evaluation |

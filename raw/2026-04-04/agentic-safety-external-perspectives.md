@@ -3,6 +3,8 @@ title: "Agentic Safety 外部多方观点汇总（2026-04-04 抓取）"
 source_type: web
 fetched_at: 2026-04-04T22:30:00+08:00
 note: "从 Anthropic, METR, LessWrong, arxiv 等多个来源收集的 agentic safety 最新视角"
+compiled: true
+compiled_to: "[[alignment-faking-empirical]], [[metr-opus46-safety-reviews]], [[agentic-pressure-normative-drift]], [[verifier-tax-safety-enforcement]], [[auditbench-alignment-auditing]], [[emotion-vectors-drive-misalignment]], [[scheming-propensity-fragile-baseline]]"
 ---
 
 # Agentic Safety：外部多方观点汇总

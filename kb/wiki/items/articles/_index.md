@@ -17,3 +17,4 @@
 - [[agentic-safety-recent-90-days|近 90 天论文]] (2026-03-11)
 - [[neutral-intent-agent-safety|Neutral-Intent Agent Safety]] (2026-03-12)
 - [[report-agentic-safety|深度研究报告]] (2026-04-04)
+- [[metr-opus46-safety-reviews|METR Opus 4.6 评审与红队测试]] (METR, 2026-03)
