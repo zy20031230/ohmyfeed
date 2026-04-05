@@ -1,4 +1,4 @@
-"""CLI entry point for ohmyfeed."""
+"""CLI entry point for autowiki."""
 
 from __future__ import annotations
 
@@ -13,8 +13,8 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 
 def main():
     parser = argparse.ArgumentParser(
-        prog="ohmyfeed",
-        description="Personal intelligent feed aggregation",
+        prog="autowiki",
+        description="LLM-driven personal knowledge base — auto-compile your feeds into an Obsidian wiki",
     )
     subparsers = parser.add_subparsers(dest="command")
 
@@ -65,8 +65,8 @@ def main():
 
 def cmd_fetch(args):
     """Execute fetch pipeline."""
-    from ohmyfeed.config import load_feeds_config
-    from ohmyfeed.fetch_pipeline import run_fetch_pipeline
+    from autowiki.config import load_feeds_config
+    from autowiki.fetch_pipeline import run_fetch_pipeline
 
     config_path = Path(args.config)
     if not config_path.exists():
@@ -74,39 +74,39 @@ def cmd_fetch(args):
         sys.exit(1)
 
     config = load_feeds_config(config_path)
-    print(f"[ohmyfeed] Loaded {len(config.sources)} sources, {len(config.interests)} interests")
+    print(f"[autowiki] Loaded {len(config.sources)} sources, {len(config.interests)} interests")
 
     result = run_fetch_pipeline(
         config,
         data_dir=Path(args.data_dir),
         date_str=args.date,
     )
-    print(f"[ohmyfeed] Done. {len(result.items)} items saved to data/raw/{args.date}/items.json")
+    print(f"[autowiki] Done. {len(result.items)} items saved to data/raw/{args.date}/items.json")
 
 
 def cmd_serve(args):
     """Start local HTTP server for browsing output."""
-    from ohmyfeed.serve import start_server
+    from autowiki.serve import start_server
     start_server(output_dir=Path(args.output_dir), port=args.port)
 
 
 def cmd_kb(args):
     """Knowledge base operations."""
     if args.kb_command == "compile":
-        from ohmyfeed.kb.ingest import scan_raw_items, scan_clipped_items
+        from autowiki.kb.ingest import scan_raw_items, scan_clipped_items
         raw_dir = ROOT_DIR / "raw"
         items = scan_raw_items(raw_dir, date_str=args.date)
         clipped = scan_clipped_items(raw_dir)
-        print(f"[ohmyfeed] Found {len(items)} raw items + {len(clipped)} clipped items to compile")
+        print(f"[autowiki] Found {len(items)} raw items + {len(clipped)} clipped items to compile")
     elif args.kb_command == "ingest":
-        from ohmyfeed.kb.ingest import scan_clipped_items
+        from autowiki.kb.ingest import scan_clipped_items
         raw_dir = ROOT_DIR / "raw"
         clipped = scan_clipped_items(raw_dir)
-        print(f"[ohmyfeed] Found {len(clipped)} un-ingested clipped items")
+        print(f"[autowiki] Found {len(clipped)} un-ingested clipped items")
         for item in clipped:
             print(f"  - {item.get('title', 'Untitled')} ({item.get('url', 'no url')})")
     else:
-        print("Usage: ohmyfeed kb {compile|ingest}")
+        print("Usage: autowiki kb {compile|ingest}")
 
 
 if __name__ == "__main__":

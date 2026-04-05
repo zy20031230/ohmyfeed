@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目简介
 
-ohmyfeed 是一个 **LLM-driven 个人知识库系统**，用户的 IDE 界面是 Obsidian。
+AutoWiki 是一个 **LLM-driven 个人知识库系统**，用户的 IDE 界面是 Obsidian。
 
 核心理念（参考 Karpathy 的 LLM Knowledge Base 模式）：
 - 原始数据从多个信息源采集到 `raw/` 目录
@@ -39,15 +39,15 @@ uv run playwright install chromium
 git submodule update --init && cd vendor/follow-builders/scripts && npm install
 
 # 运行 fetch 管线
-uv run ohmyfeed fetch                    # 抓取所有源（含 deep fetch + follow-builders）
-uv run ohmyfeed fetch --date 2026-04-04  # 指定日期
+uv run autowiki fetch                    # 抓取所有源（含 deep fetch + follow-builders）
+uv run autowiki fetch --date 2026-04-04  # 指定日期
 
 # 知识库操作（仅扫描报告，实际写入由 Claude Code 直接完成）
-uv run ohmyfeed kb compile --date 2026-04-04  # 报告 raw/ 中待编译的条目数
-uv run ohmyfeed kb ingest                      # 报告 raw/clipped/ 中的 Web Clipper 内容
+uv run autowiki kb compile --date 2026-04-04  # 报告 raw/ 中待编译的条目数
+uv run autowiki kb ingest                      # 报告 raw/clipped/ 中的 Web Clipper 内容
 
 # 本地浏览
-uv run ohmyfeed serve            # 启动 HTTP 服务器查看 output/
+uv run autowiki serve            # 启动 HTTP 服务器查看 output/
 ```
 
 ## 架构
@@ -114,11 +114,11 @@ note: "可选"
 
 ### 关键模块
 
-- `src/ohmyfeed/fetchers/deep.py`：列表页深度抓取（跟进外链 + 兴趣优先级排序）
-- `src/ohmyfeed/fetchers/follow_builders.py`：调用 Node.js CLI → JSON → FetchedItem
-- `src/ohmyfeed/kb/compiler.py`：仅包含路径常量（kb/ 由 Claude Code 直接管理）
-- `src/ohmyfeed/kb/ingest.py`：扫描 raw/ 和 raw/clipped/ 中未处理的内容
-- `src/ohmyfeed/extractor.py`：内容提取 fallback 链（trafilatura → readability → innerText）
+- `src/autowiki/fetchers/deep.py`：列表页深度抓取（跟进外链 + 兴趣优先级排序）
+- `src/autowiki/fetchers/follow_builders.py`：调用 Node.js CLI → JSON → FetchedItem
+- `src/autowiki/kb/compiler.py`：仅包含路径常量（kb/ 由 Claude Code 直接管理）
+- `src/autowiki/kb/ingest.py`：扫描 raw/ 和 raw/clipped/ 中未处理的内容
+- `src/autowiki/extractor.py`：内容提取 fallback 链（trafilatura → readability → innerText）
 
 ## Skills（Claude Code slash commands）
 

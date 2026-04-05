@@ -16,8 +16,8 @@ from urllib.parse import urlparse
 
 from playwright.async_api import async_playwright, Page
 
-from ohmyfeed.models import FeedSource, FetchedItem, SourceType
-from ohmyfeed.extractor import extract_text, extract_outlinks, extract_image_urls
+from autowiki.models import FeedSource, FetchedItem, SourceType
+from autowiki.extractor import extract_text, extract_outlinks, extract_image_urls
 
 
 def _get_proxy() -> Optional[dict]:
@@ -232,7 +232,7 @@ async def deep_fetch_page(
             return items
 
         except Exception as e:
-            print(f"[ohmyfeed] Error in deep fetch {source.url}: {e}")
+            print(f"[autowiki] Error in deep fetch {source.url}: {e}")
             return []
         finally:
             await browser.close()

@@ -1,5 +1,5 @@
 from pathlib import Path
-from ohmyfeed.html_generator import generate_day_page, generate_index
+from autowiki.html_generator import generate_day_page, generate_index
 
 
 def test_generate_day_page(tmp_path):
@@ -7,7 +7,7 @@ def test_generate_day_page(tmp_path):
     output_dir = tmp_path / "output"
     output_dir.mkdir()
 
-    md_content = """# ohmyfeed 日报 — 2026-04-03
+    md_content = """# AutoWiki 日报 — 2026-04-03
 
 ## 🔴 重点关注
 
@@ -18,7 +18,7 @@ This is a test article summary.
 
 ---
 
-*由 ohmyfeed 自动生成 | 抓取 2 个源 · 分析 5 篇内容*
+*由 AutoWiki 自动生成 | 抓取 2 个源 · 分析 5 篇内容*
 """
     md_path = output_dir / "2026-04-03.md"
     md_path.write_text(md_content)

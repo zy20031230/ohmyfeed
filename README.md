@@ -1,6 +1,6 @@
-# ohmyfeed
+# AutoWiki
 
-Personal intelligent feed aggregation powered by Claude Code.
+LLM-driven personal knowledge base — auto-compile your feeds into an Obsidian wiki.
 
 给任何 URL，自动抓取、AI 总结、生成每日信息摘要。集成 follow-builders AI builder 追踪和 Obsidian Web Clipper 手动裁剪。
 
@@ -58,7 +58,7 @@ Layer 1: Fetch (/fetch)          Layer 2: KB (/kb)
 - `kb/` — Obsidian-compatible knowledge base (LLM-maintained)
 - `daily/` — Generated daily digests
 - `vendor/follow-builders/` — AI builder feed (git submodule)
-- `src/ohmyfeed/` — Python engine
+- `src/autowiki/` — Python engine
   - `fetchers/` — Source-specific fetchers
   - `kb/` — Knowledge base compiler and ingest
 
@@ -73,5 +73,5 @@ Layer 1: Fetch (/fetch)          Layer 2: KB (/kb)
 
 ```bash
 # Add to system cron for daily auto-digest
-30 8 * * * cd /path/to/ohmyfeed && claude -r "run /feed"
+30 8 * * * cd /path/to/autowiki && claude -r "run /feed"
 ```

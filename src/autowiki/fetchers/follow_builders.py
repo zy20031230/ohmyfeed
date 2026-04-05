@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from ohmyfeed.models import FeedSource, FetchedItem, SourceType
+from autowiki.models import FeedSource, FetchedItem, SourceType
 
 
 VENDOR_DIR = Path(__file__).resolve().parent.parent.parent.parent / "vendor" / "follow-builders"

@@ -3,7 +3,7 @@
 from pathlib import Path
 from datetime import datetime, timezone
 
-from ohmyfeed.kb.ingest import scan_raw_items, scan_clipped_items, mark_as_ingested
+from autowiki.kb.ingest import scan_raw_items, scan_clipped_items, mark_as_ingested
 
 
 def _write_raw_md(path: Path, title: str, url: str, source_type: str = "web") -> None:

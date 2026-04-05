@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 import feedparser
 
-from ohmyfeed.models import FeedSource, FetchedItem, SourceType
+from autowiki.models import FeedSource, FetchedItem, SourceType
 
 
 def fetch_rss(source: FeedSource) -> list[FetchedItem]:

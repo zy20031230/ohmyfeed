@@ -11,7 +11,7 @@ from typing import Optional
 from urllib.request import urlopen, Request
 from urllib.parse import urlparse
 
-from ohmyfeed.models import FeedSource, FetchedItem, SourceType
+from autowiki.models import FeedSource, FetchedItem, SourceType
 
 
 ARXIV_API = "https://export.arxiv.org/api/query"

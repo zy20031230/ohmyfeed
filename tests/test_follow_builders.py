@@ -3,13 +3,13 @@
 import json
 from datetime import datetime, timezone
 
-from ohmyfeed.fetchers.follow_builders import (
+from autowiki.fetchers.follow_builders import (
     parse_follow_builders_json,
     _tweet_to_item,
     _podcast_to_item,
     _blog_to_item,
 )
-from ohmyfeed.models import SourceType
+from autowiki.models import SourceType
 
 
 SAMPLE_OUTPUT = {

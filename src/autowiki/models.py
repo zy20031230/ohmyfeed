@@ -1,4 +1,4 @@
-"""Data models for ohmyfeed."""
+"""Data models for autowiki."""
 
 from __future__ import annotations
 

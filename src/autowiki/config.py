@@ -1,4 +1,4 @@
-"""Configuration loading for ohmyfeed."""
+"""Configuration loading for autowiki."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from ohmyfeed.models import FeedSource
+from autowiki.models import FeedSource
 
 
 @dataclass

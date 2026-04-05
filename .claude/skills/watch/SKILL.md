@@ -1,11 +1,11 @@
 ---
 name: watch
-description: "Quick-add a URL to ohmyfeed's watch list with smart focus suggestions. Use when the user shares a URL and says things like 'follow this', 'watch this', 'track this', 'add this source', or simply pastes a URL asking to monitor it. Also triggers when the user says /watch."
+description: "Quick-add a URL to AutoWiki's watch list with smart focus suggestions. Use when the user shares a URL and says things like 'follow this', 'watch this', 'track this', 'add this source', or simply pastes a URL asking to monitor it. Also triggers when the user says /watch."
 ---
 
 # /watch — Smart Source Watcher
 
-Add a URL to ohmyfeed's fetch list with intelligent focus-point suggestions.
+Add a URL to AutoWiki's fetch list with intelligent focus-point suggestions.
 
 ## When the user gives you a URL (with or without notes)
 
@@ -27,8 +27,8 @@ If curl fails or returns little content (e.g. JS-heavy SPA), try with Playwright
 
 ```bash
 uv run python -c "
-from ohmyfeed.fetchers.browser import fetch_page_sync
-from ohmyfeed.models import FeedSource, SourceType
+from autowiki.fetchers.browser import fetch_page_sync
+from autowiki.models import FeedSource, SourceType
 items = fetch_page_sync(FeedSource(url='<URL>'), SourceType.WEB)
 if items:
     print(items[0].content[:3000])

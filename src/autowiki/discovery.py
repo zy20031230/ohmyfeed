@@ -1,10 +1,10 @@
-"""URL type detection for ohmyfeed."""
+"""URL type detection for autowiki."""
 
 from __future__ import annotations
 
 from urllib.parse import urlparse
 
-from ohmyfeed.models import SourceType
+from autowiki.models import SourceType
 
 SOCIAL_DOMAINS = {
     "twitter.com",

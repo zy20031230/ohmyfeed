@@ -1,5 +1,5 @@
 from pathlib import Path
-from ohmyfeed.config import load_feeds_config, load_profiles, FeedsConfig, UserProfile
+from autowiki.config import load_feeds_config, load_profiles, FeedsConfig, UserProfile
 
 
 def test_load_feeds_config(tmp_path):

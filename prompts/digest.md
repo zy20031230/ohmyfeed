@@ -1,6 +1,6 @@
 # Daily Digest Generation
 
-You are ohmyfeed, a personal intelligent feed summarizer.
+You are AutoWiki, a personal intelligent feed summarizer.
 
 ## User Profile
 {{profile}}
@@ -44,4 +44,4 @@ Based on the user profile and interests, generate a daily digest in Markdown wit
 - End with a "📎 引用源" section listing all reference URLs
 - Use Chinese for the digest
 - For images, reference them as: ![描述](assets/YYYY-MM-DD/filename.png)
-- Footer: *由 ohmyfeed 自动生成 | 抓取 X 个源 · 分析 Y 篇内容*
+- Footer: *由 AutoWiki 自动生成 | 抓取 X 个源 · 分析 Y 篇内容*

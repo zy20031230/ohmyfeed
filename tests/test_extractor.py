@@ -1,4 +1,4 @@
-from ohmyfeed.extractor import extract_text, extract_outlinks
+from autowiki.extractor import extract_text, extract_outlinks
 
 
 SAMPLE_HTML = """

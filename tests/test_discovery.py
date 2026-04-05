@@ -1,5 +1,5 @@
-from ohmyfeed.discovery import detect_source_type
-from ohmyfeed.models import SourceType
+from autowiki.discovery import detect_source_type
+from autowiki.models import SourceType
 
 
 def test_detect_twitter():

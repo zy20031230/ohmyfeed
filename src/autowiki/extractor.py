@@ -1,4 +1,4 @@
-"""HTML content extraction for ohmyfeed."""
+"""HTML content extraction for autowiki."""
 
 from __future__ import annotations
 

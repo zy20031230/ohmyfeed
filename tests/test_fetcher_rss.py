@@ -1,6 +1,6 @@
 from unittest.mock import patch, MagicMock
-from ohmyfeed.fetchers.rss import fetch_rss
-from ohmyfeed.models import FeedSource, SourceType
+from autowiki.fetchers.rss import fetch_rss
+from autowiki.models import FeedSource, SourceType
 
 
 SAMPLE_RSS = """<?xml version="1.0" encoding="UTF-8"?>
@@ -26,7 +26,7 @@ SAMPLE_RSS = """<?xml version="1.0" encoding="UTF-8"?>
 def test_fetch_rss_parses_items():
     source = FeedSource(url="https://example.com/feed", note="test blog")
     parsed = feedparser_result(SAMPLE_RSS)
-    with patch("ohmyfeed.fetchers.rss.feedparser.parse") as mock_parse:
+    with patch("autowiki.fetchers.rss.feedparser.parse") as mock_parse:
         mock_parse.return_value = parsed
         items = fetch_rss(source)
 
@@ -44,7 +44,7 @@ def test_fetch_rss_empty_feed():
     parsed = feedparser_result(
         '<?xml version="1.0"?><rss version="2.0"><channel></channel></rss>'
     )
-    with patch("ohmyfeed.fetchers.rss.feedparser.parse") as mock_parse:
+    with patch("autowiki.fetchers.rss.feedparser.parse") as mock_parse:
         mock_parse.return_value = parsed
         items = fetch_rss(source)
     assert items == []

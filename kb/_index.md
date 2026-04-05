@@ -1,15 +1,15 @@
 ---
-updated: 2026-04-04
-total_items: 27
-total_topics: 6
+updated: 2026-04-05
+total_items: 35
+total_topics: 8
 ---
 
-# ohmyfeed Knowledge Base
+# AutoWiki Knowledge Base
 
 ## Wiki
 - [[wiki/_index|All Items Index]]
-- Topics: [[agentic-safety]] · [[ai-safety]] · [[agents]] · [[llm]] · [[startups]] · [[open-source]]
-- Sources: [[arxiv]] · [[hackernews]] · [[follow-builders]]
+- Topics: [[agentic-safety]] · [[ai-safety]] · [[agents]] · [[llm]] · [[startups]] · [[open-source]] · [[ai-infra]] · [[tech-industry]]
+- Sources: [[arxiv]] · [[hackernews]] · [[follow-builders]] · [[clipped]]
 
 ## Notes
 - [[notes/ideas/_index|Ideas]]

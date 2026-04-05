@@ -18,9 +18,9 @@ Mintlify 让 AI Agent 用 grep/cat/ls/find 浏览文档取代 RAG 向量检索�
 - Agent 用标准文件操作探索文档，而非依赖 top-K 向量检索
 - 解决 RAG 的两个短板：跨页面答案 + 精确语法匹配
 
-## 与 ohmyfeed 的关联
+## 与 AutoWiki 的关联
 
-这正是 Karpathy 描述的 "LLM Knowledge Base" 模式的工业化实践——用文件系统作为 LLM 与知识的接口。ohmyfeed 的 kb/ 结构走的是同一条路。
+这正是 Karpathy 描述的 "LLM Knowledge Base" 模式的工业化实践——用文件系统作为 LLM 与知识的接口。AutoWiki 的 kb/ 结构走的是同一条路。
 
 ## Related
 

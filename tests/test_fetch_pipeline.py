@@ -2,9 +2,9 @@ from pathlib import Path
 from unittest.mock import patch, MagicMock
 from datetime import datetime, timezone
 
-from ohmyfeed.fetch_pipeline import run_fetch_pipeline
-from ohmyfeed.models import FeedSource, FetchedItem, FetchResult, SourceType
-from ohmyfeed.config import FeedsConfig
+from autowiki.fetch_pipeline import run_fetch_pipeline
+from autowiki.models import FeedSource, FetchedItem, FetchResult, SourceType
+from autowiki.config import FeedsConfig
 
 
 def _make_item(url: str, title: str, source_type: SourceType) -> FetchedItem:
@@ -28,9 +28,9 @@ def test_pipeline_routes_rss_and_web(tmp_path):
         interests=["AI"],
     )
 
-    with patch("ohmyfeed.fetch_pipeline.detect_source_type") as mock_detect, \
-         patch("ohmyfeed.fetch_pipeline.fetch_rss") as mock_rss, \
-         patch("ohmyfeed.fetch_pipeline.fetch_page_sync") as mock_browser:
+    with patch("autowiki.fetch_pipeline.detect_source_type") as mock_detect, \
+         patch("autowiki.fetch_pipeline.fetch_rss") as mock_rss, \
+         patch("autowiki.fetch_pipeline.fetch_page_sync") as mock_browser:
 
         mock_detect.side_effect = [SourceType.RSS, SourceType.WEB]
         mock_rss.return_value = [_make_item("https://example.com/post1", "RSS Post", SourceType.RSS)]
@@ -52,8 +52,8 @@ def test_pipeline_handles_fetch_error(tmp_path):
         interests=[],
     )
 
-    with patch("ohmyfeed.fetch_pipeline.detect_source_type") as mock_detect, \
-         patch("ohmyfeed.fetch_pipeline.fetch_page_sync") as mock_browser:
+    with patch("autowiki.fetch_pipeline.detect_source_type") as mock_detect, \
+         patch("autowiki.fetch_pipeline.fetch_page_sync") as mock_browser:
 
         mock_detect.return_value = SourceType.WEB
         mock_browser.side_effect = Exception("network error")
@@ -77,7 +77,7 @@ def test_pipeline_includes_follow_builders(tmp_path):
         SourceType.FOLLOW_BUILDERS,
     )
 
-    with patch("ohmyfeed.fetch_pipeline.fetch_follow_builders") as mock_fb:
+    with patch("autowiki.fetch_pipeline.fetch_follow_builders") as mock_fb:
         mock_fb.return_value = [fb_item]
         result = run_fetch_pipeline(config, data_dir=tmp_path, date_str="2026-04-04")
 
@@ -92,7 +92,7 @@ def test_pipeline_skips_follow_builders_when_disabled(tmp_path):
         follow_builders_enabled=False,
     )
 
-    with patch("ohmyfeed.fetch_pipeline.fetch_follow_builders") as mock_fb:
+    with patch("autowiki.fetch_pipeline.fetch_follow_builders") as mock_fb:
         result = run_fetch_pipeline(config, data_dir=tmp_path, date_str="2026-04-04")
 
     mock_fb.assert_not_called()

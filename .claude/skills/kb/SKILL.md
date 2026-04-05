@@ -5,7 +5,7 @@ description: "Knowledge base manager — compile raw content into the Obsidian w
 
 # /kb — Knowledge Base Manager
 
-You manage the ohmyfeed knowledge base — a pure-markdown Obsidian wiki at `kb/`.
+You manage the AutoWiki knowledge base — a pure-markdown Obsidian wiki at `kb/`.
 
 **Core principle:** kb/ is just markdown files. You use Read/Write/Edit/Grep/Glob to manage it directly. No Python code writes to kb/.
 

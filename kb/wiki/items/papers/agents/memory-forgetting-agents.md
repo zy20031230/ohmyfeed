@@ -20,7 +20,7 @@ raw: "[[raw/2026-04-04/arxiv.org-abs-2604.02029]]"
 
 ## 意义
 
-对构建长期运行的 Agent 系统（如 ohmyfeed 这类知识库维护 Agent）有直接参考。
+对构建长期运行的 Agent 系统（如 AutoWiki 这类知识库维护 Agent）有直接参考。
 
 ## Related
 

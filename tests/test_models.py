@@ -1,4 +1,4 @@
-from ohmyfeed.models import FeedSource, FetchedItem, FetchResult, SourceType
+from autowiki.models import FeedSource, FetchedItem, FetchResult, SourceType
 from datetime import datetime, timezone
 
 

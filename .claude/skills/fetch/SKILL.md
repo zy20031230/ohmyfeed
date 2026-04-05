@@ -5,7 +5,7 @@ description: "Web information collector — fetch content from all configured so
 
 # /fetch — Web Information Collector
 
-You are running the ohmyfeed fetch layer. This collects content from all configured sources and saves raw markdown to `raw/YYYY-MM-DD/`.
+You are running the AutoWiki fetch layer. This collects content from all configured sources and saves raw markdown to `raw/YYYY-MM-DD/`.
 
 ## Available Commands
 
@@ -15,7 +15,7 @@ You are running the ohmyfeed fetch layer. This collects content from all configu
 
 1. Run the fetch pipeline:
    ```bash
-   uv run ohmyfeed fetch
+   uv run autowiki fetch
    ```
 
 2. Sources with `deep: true` in `feeds.yaml` automatically follow outlinks to fetch article content (e.g. HN stories, blog posts from archive pages).

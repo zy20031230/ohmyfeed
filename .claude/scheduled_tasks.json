@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {
+      "id": "3d279968",
+      "cron": "0 9 * * *",
+      "prompt": "用户想了解 @karpathy (https://x.com/karpathy) 今天是否有新动态。请运行 `uv run autowiki fetch` 抓取最新数据（工作目录：/Users/zhangyi/ohmyfeed），然后读取 data/raw/今日日期/items.json，检查是否有来自 x.com/karpathy 的新内容，并向用户报告结果。",
+      "createdAt": 1775282425000,
+      "recurring": true,
+      "lastFiredAt": 1775352068144
+    }
+  ]
+}

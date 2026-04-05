@@ -10,9 +10,9 @@ from typing import Optional
 
 from playwright.async_api import async_playwright, Page
 
-from ohmyfeed.models import FeedSource, FetchedItem, SourceType
-from ohmyfeed.extractor import extract_text, extract_outlinks, extract_image_urls
-from ohmyfeed.screenshot import take_screenshot, download_images
+from autowiki.models import FeedSource, FetchedItem, SourceType
+from autowiki.extractor import extract_text, extract_outlinks, extract_image_urls
+from autowiki.screenshot import take_screenshot, download_images
 
 
 def _get_proxy() -> Optional[dict]:
@@ -99,7 +99,7 @@ async def fetch_page(
             return [item]
 
         except Exception as e:
-            print(f"[ohmyfeed] Error fetching {source.url}: {e}")
+            print(f"[autowiki] Error fetching {source.url}: {e}")
             return []
         finally:
             await browser.close()

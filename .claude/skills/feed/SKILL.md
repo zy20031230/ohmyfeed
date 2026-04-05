@@ -3,9 +3,9 @@ name: feed
 description: "Personal intelligent feed aggregation — fetch, compile knowledge base, and generate daily digests"
 ---
 
-# /feed — ohmyfeed Daily Pipeline
+# /feed — AutoWiki Daily Pipeline
 
-You are running the ohmyfeed system. This is the orchestrator that chains the fetch and kb layers together.
+You are running the AutoWiki system. This is the orchestrator that chains the fetch and kb layers together.
 
 ## Available Commands
 
@@ -15,7 +15,7 @@ This runs the complete daily pipeline in sequence:
 
 **Step 1: Fetch** (invoke /fetch)
 ```bash
-uv run ohmyfeed fetch
+uv run autowiki fetch
 ```
 Wait for completion. Check output:
 ```bash

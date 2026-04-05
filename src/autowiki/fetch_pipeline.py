@@ -6,14 +6,14 @@ import json
 from datetime import date
 from pathlib import Path
 
-from ohmyfeed.config import FeedsConfig
-from ohmyfeed.discovery import detect_source_type
-from ohmyfeed.fetchers.rss import fetch_rss
-from ohmyfeed.fetchers.browser import fetch_page_sync
-from ohmyfeed.fetchers.deep import deep_fetch_page_sync
-from ohmyfeed.fetchers.arxiv import fetch_papers_cool
-from ohmyfeed.fetchers.follow_builders import fetch_follow_builders
-from ohmyfeed.models import FeedSource, FetchedItem, FetchResult, SourceType
+from autowiki.config import FeedsConfig
+from autowiki.discovery import detect_source_type
+from autowiki.fetchers.rss import fetch_rss
+from autowiki.fetchers.browser import fetch_page_sync
+from autowiki.fetchers.deep import deep_fetch_page_sync
+from autowiki.fetchers.arxiv import fetch_papers_cool
+from autowiki.fetchers.follow_builders import fetch_follow_builders
+from autowiki.models import FeedSource, FetchedItem, FetchResult, SourceType
 
 
 def run_fetch_pipeline(
@@ -29,7 +29,7 @@ def run_fetch_pipeline(
     all_items: list[FetchedItem] = []
 
     for source in config.sources:
-        print(f"[ohmyfeed] Fetching: {source.url}")
+        print(f"[autowiki] Fetching: {source.url}")
         try:
             source_type = detect_source_type(source.url)
             items = _fetch_source(source, source_type, assets_dir)
@@ -40,7 +40,7 @@ def run_fetch_pipeline(
 
     # Follow-builders integration
     if config.follow_builders_enabled:
-        print("[ohmyfeed] Fetching follow-builders feed...")
+        print("[autowiki] Fetching follow-builders feed...")
         try:
             fb_items = fetch_follow_builders()
             all_items.extend(fb_items)
@@ -84,8 +84,8 @@ def run_fetch_pipeline(
         json.dumps(metadata, ensure_ascii=False, indent=2)
     )
 
-    print(f"[ohmyfeed] Fetch complete: {len(all_items)} items from {len(config.sources)} sources")
-    print(f"[ohmyfeed] Done. {len(all_items)} items saved to {json_dir / 'items.json'}")
+    print(f"[autowiki] Fetch complete: {len(all_items)} items from {len(config.sources)} sources")
+    print(f"[autowiki] Done. {len(all_items)} items saved to {json_dir / 'items.json'}")
     return result
 
 

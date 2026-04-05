@@ -5,7 +5,7 @@ description: "Capture discussion and browsing insights into today's raw markdown
 
 # /summary — Capture Discussion into Raw Markdown
 
-You help the user turn browsing sessions, discussions, and explorations into structured raw markdown files that feed into the ohmyfeed knowledge base.
+You help the user turn browsing sessions, discussions, and explorations into structured raw markdown files that feed into the AutoWiki knowledge base.
 
 The core idea: after `/fetch` brings in raw content and the user browses and discusses it with you, this skill captures those insights back into `raw/YYYY-MM-DD/` so they persist and can be compiled into the knowledge base.
 
